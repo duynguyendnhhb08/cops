@@ -1,0 +1,36 @@
+{
+  "appId": "com.duynguyendnhhb08.stickmanstudio",
+  "productName": "StickmanStoryStudio",
+  "directories": {
+    "output": "release-out"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "version.json",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      },
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "portable": {
+    "artifactName": "StickmanStoryStudio-${version}-Portable.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "artifactName": "StickmanStoryStudio-Setup-${version}.exe"
+  }
+}

@@ -27,15 +27,15 @@ jobs:
       - name: Build production web bundle (dist/)
         run: npm run build
 
-      - name: Compile lightweight single-file native .EXE (~150 KB)
+      - name: Compile lightweight single-file native .EXE (~140 KB)
         shell: pwsh
         run: ./launcher/build-exe.ps1
 
-      - name: Install Electron & electron-builder for standalone Desktop .EXE
-        run: npm install --no-save electron electron-builder
+      - name: Install Electron & electron-builder in devDependencies
+        run: npm install -D electron electron-builder
 
       - name: Package Electron Portable .EXE and Setup Installer .EXE
-        run: npx electron-builder --win portable nsis --x64 --config.appId="com.duynguyendnhhb08.stickmanstudio" --config.productName="StickmanStoryStudio" --config.directories.output="release-out" --config.files="dist/**/*" --config.files="electron/**/*" --config.files="version.json" --config.extraMetadata.main="electron/main.cjs"
+        run: npx electron-builder --win --x64 --config electron-builder.json --publish never
 
       - name: Determine Release Tag
         id: tag
@@ -51,8 +51,10 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path upload-assets | Out-Null
           Copy-Item "StickmanStoryStudio.exe" "upload-assets/StickmanStoryStudio-Lite.exe" -Force
-          Get-ChildItem "release-out" -Filter "*.exe" | ForEach-Object {
-            Copy-Item $_.FullName "upload-assets/$($_.Name)" -Force
+          if (Test-Path "release-out") {
+            Get-ChildItem "release-out" -Filter "*.exe" | ForEach-Object {
+              Copy-Item $_.FullName "upload-assets/$($_.Name)" -Force
+            }
           }
           Compress-Archive -Path "dist","launcher","version.json","START_WINDOWS.bat","UPDATE_WINDOWS.bat","START_MAC_LINUX.sh","StickmanStoryStudio.exe","README.md" -DestinationPath "upload-assets/StickmanStoryStudio-Portable-AllOS.zip" -Force
           Get-ChildItem upload-assets
@@ -66,9 +68,9 @@ jobs:
           body: |
             ## Stickman Story Studio ${{ steps.tag.outputs.tag }} — Bộ cài đặt & File chạy `.exe`
 
-            ### Chọn 1 trong 3 file bên dưới để chạy ngay trên Windows:
-            1. **`StickmanStoryStudio-Lite.exe`** (~150 KB — **khuyên dùng, tải cực nhanh!**): 1 file `.exe` duy nhất, nhấp đúp chạy ngay dạng ứng dụng Desktop, tích hợp sẵn Auto-Update 1 chạm từ GitHub.
-            2. **`StickmanStoryStudio X.Y.Z.exe` (Electron Portable)**: Bản đóng gói sẵn nhân Chromium độc lập hoàn toàn (chạy được kể cả máy không có Edge/Chrome).
-            3. **`StickmanStoryStudio Setup X.Y.Z.exe`**: Bộ cài đặt Windows chuẩn có biểu tượng Desktop & Start Menu.
+            ### Chọn 1 trong 3 file `.exe` bên dưới để chạy ngay trên Windows:
+            1. **`StickmanStoryStudio-Lite.exe`** (~140 KB — **khuyên dùng, tải cực nhanh!**): 1 file `.exe` duy nhất, nhấp đúp chạy ngay dạng cửa sổ Desktop, tích hợp sẵn Auto-Update 1 chạm từ GitHub.
+            2. **`StickmanStoryStudio-${{ steps.tag.outputs.version }}-Portable.exe`**: Bản Electron Portable đóng gói sẵn nhân Chromium độc lập hoàn toàn (chạy được kể cả máy không có Edge/Chrome).
+            3. **`StickmanStoryStudio-Setup-${{ steps.tag.outputs.version }}.exe`**: Bộ cài đặt Windows chuẩn có biểu tượng Desktop & Start Menu.
           files: |
             upload-assets/*
