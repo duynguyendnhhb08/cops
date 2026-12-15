@@ -1,0 +1,7 @@
+# Dependencies (not needed for portable runtime — dist/ is pre-built and tracked!)
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
