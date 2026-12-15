@@ -1,14 +1,14 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "releaseDate": "2026-12-15",
   "repoUrl": "https://github.com/duynguyendnhhb08/cops",
   "gitUrl": "https://github.com/duynguyendnhhb08/cops.git",
   "zipUrl": "https://github.com/duynguyendnhhb08/cops/archive/refs/heads/main.zip",
+  "releaseUrl": "https://github.com/duynguyendnhhb08/cops/releases/latest",
   "changelog": [
-    "Đạo diễn cảnh quay tự động theo từng câu (Story-to-Video Director)",
-    "8 góc máy quay ảo đa dạng (Wide, Push-In, Pull-Out, Pan, Close-Up, Dutch Tilt, Impact Shake)",
-    "10 bối cảnh 2D, 5 hiệu ứng thời tiết (Mưa, Bão sấm sét, Sương mù, Lửa) & 20+ nhân vật/đạo cụ",
-    "Xuất video MP4 (H.264 + AAC) trực tiếp không cần cài FFmpeg",
-    "Tích hợp trình chạy Portable không cần cài Node.js & Auto-Update 1 chạm từ GitHub"
+    "Bổ sung file chạy độc lập StickmanStoryStudio.exe (1 file duy nhất, không cần cài Node.js)",
+    "Thêm bản Electron Desktop (.exe Portable & Setup) tự động phát hành trên GitHub Releases",
+    "Auto-Update 1 chạm trực tiếp trong ứng dụng từ GitHub (duynguyendnhhb08/cops)",
+    "Đạo diễn cảnh quay tự động theo từng câu với 8 góc quay ảo & 10 bối cảnh 2D"
   ]
 }

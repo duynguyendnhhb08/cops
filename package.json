@@ -1,12 +1,13 @@
 {
   "name": "stickman-story-studio",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Stickman Story Studio — Auto 9:16 Silhouette Documentary Video Creator with GitHub Auto-Update",
   "main": "launcher/server.mjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:exe": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File launcher/build-exe.ps1",
     "preview": "vite preview",
     "start": "node launcher/server.mjs"
   },

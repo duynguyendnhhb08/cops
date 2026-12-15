@@ -1,0 +1,74 @@
+name: Build & Publish Windows .EXE Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install project dependencies
+        run: npm install
+
+      - name: Build production web bundle (dist/)
+        run: npm run build
+
+      - name: Compile lightweight single-file native .EXE (~150 KB)
+        shell: pwsh
+        run: ./launcher/build-exe.ps1
+
+      - name: Install Electron & electron-builder for standalone Desktop .EXE
+        run: npm install --no-save electron electron-builder
+
+      - name: Package Electron Portable .EXE and Setup Installer .EXE
+        run: npx electron-builder --win portable nsis --x64 --config.appId="com.duynguyendnhhb08.stickmanstudio" --config.productName="StickmanStoryStudio" --config.directories.output="release-out" --config.files="dist/**/*" --config.files="electron/**/*" --config.files="version.json" --config.extraMetadata.main="electron/main.cjs"
+
+      - name: Determine Release Tag
+        id: tag
+        shell: pwsh
+        run: |
+          $ver = (Get-Content version.json | ConvertFrom-Json).version
+          $tagName = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } else { "v$ver" }
+          echo "tag=$tagName" >> $env:GITHUB_OUTPUT
+          echo "version=$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Prepare Release Assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path upload-assets | Out-Null
+          Copy-Item "StickmanStoryStudio.exe" "upload-assets/StickmanStoryStudio-Lite.exe" -Force
+          Get-ChildItem "release-out" -Filter "*.exe" | ForEach-Object {
+            Copy-Item $_.FullName "upload-assets/$($_.Name)" -Force
+          }
+          Compress-Archive -Path "dist","launcher","version.json","START_WINDOWS.bat","UPDATE_WINDOWS.bat","START_MAC_LINUX.sh","StickmanStoryStudio.exe","README.md" -DestinationPath "upload-assets/StickmanStoryStudio-Portable-AllOS.zip" -Force
+          Get-ChildItem upload-assets
+
+      - name: Publish GitHub Release with .EXE files
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: "Stickman Story Studio ${{ steps.tag.outputs.tag }}"
+          generate_release_notes: true
+          body: |
+            ## Stickman Story Studio ${{ steps.tag.outputs.tag }} — Bộ cài đặt & File chạy `.exe`
+
+            ### Chọn 1 trong 3 file bên dưới để chạy ngay trên Windows:
+            1. **`StickmanStoryStudio-Lite.exe`** (~150 KB — **khuyên dùng, tải cực nhanh!**): 1 file `.exe` duy nhất, nhấp đúp chạy ngay dạng ứng dụng Desktop, tích hợp sẵn Auto-Update 1 chạm từ GitHub.
+            2. **`StickmanStoryStudio X.Y.Z.exe` (Electron Portable)**: Bản đóng gói sẵn nhân Chromium độc lập hoàn toàn (chạy được kể cả máy không có Edge/Chrome).
+            3. **`StickmanStoryStudio Setup X.Y.Z.exe`**: Bộ cài đặt Windows chuẩn có biểu tượng Desktop & Start Menu.
+          files: |
+            upload-assets/*
