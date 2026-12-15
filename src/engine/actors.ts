@@ -26,6 +26,40 @@ export function drawActor(
   const unit = (w / 720) * scale;
   ctx.scale(actor.flipX ? -unit : unit, unit);
 
+  // Soft ground contact shadow for grounded actors/vehicles (adds immediate depth!)
+  const hasGroundShadow =
+    actor.type === 'woman' ||
+    actor.type === 'man' ||
+    actor.type === 'child' ||
+    actor.type === 'police' ||
+    actor.type === 'thief' ||
+    actor.type === 'crowd' ||
+    actor.type === 'dog' ||
+    actor.type === 'elephant' ||
+    actor.type === 'tiger' ||
+    actor.type === 'bear' ||
+    actor.type === 'wolf' ||
+    actor.type === 'car' ||
+    actor.type === 'police_car' ||
+    actor.type === 'ambulance';
+
+  if (hasGroundShadow && actor.pose !== 'fallen') {
+    ctx.save();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
+    const sw =
+      actor.type === 'car' || actor.type === 'police_car' || actor.type === 'ambulance'
+        ? 125
+        : actor.type === 'elephant' || actor.type === 'crowd'
+        ? 110
+        : actor.type === 'tiger' || actor.type === 'bear'
+        ? 85
+        : 38;
+    ctx.beginPath();
+    ctx.ellipse(0, 4, sw, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   switch (actor.type) {
     case 'woman':
       drawWoman(ctx, actor.pose, actorTime, !!actor.carryBasket);
@@ -44,6 +78,12 @@ export function drawActor(
       break;
     case 'thief':
       drawThief(ctx, actor.pose, actorTime);
+      break;
+    case 'crowd':
+      drawCrowd(ctx, actor.pose, actorTime);
+      break;
+    case 'ghost_shadow':
+      drawGhostShadow(ctx, actorTime);
       break;
     case 'dog':
       drawDog(ctx, actor.pose, actorTime);
@@ -72,6 +112,12 @@ export function drawActor(
     case 'car':
       drawCar(ctx, actorTime);
       break;
+    case 'police_car':
+      drawEmergencyVehicle(ctx, actorTime, 'police');
+      break;
+    case 'ambulance':
+      drawEmergencyVehicle(ctx, actorTime, 'ambulance');
+      break;
     case 'helicopter':
       drawHelicopter(ctx, actorTime);
       break;
@@ -86,6 +132,27 @@ export function drawActor(
       break;
     case 'fire':
       drawFire(ctx, actorTime);
+      break;
+    case 'water_hose':
+      drawWaterHose(ctx, actorTime);
+      break;
+    case 'door_break':
+      drawDoorBreak(ctx, progress);
+      break;
+    case 'phone_call':
+      drawPhoneCall(ctx, actorTime, actor.calloutText || '113!');
+      break;
+    case 'explosion':
+      drawExplosion(ctx, progress, actorTime);
+      break;
+    case 'dust_cloud':
+      drawDustCloud(ctx, actorTime);
+      break;
+    case 'money_bag':
+      drawMoneyBag(ctx);
+      break;
+    case 'text_callout':
+      drawTextCallout(ctx, actor.calloutText || '!', actorTime, actor.flipX);
       break;
     case 'blood_pool':
       drawBloodPool(ctx, progress, actorTime);
@@ -392,6 +459,56 @@ function drawMan(ctx: CanvasRenderingContext2D, pose: ActorPose, t: number) {
     ctx.lineTo(-104 + thrust, -128);
     ctx.closePath();
     ctx.fill();
+    return;
+  }
+
+  if (pose === 'hands_up') {
+    const tremble = Math.sin(t * 16) * 2.5;
+    ctx.beginPath();
+    ctx.arc(tremble * 0.5, -148, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-16, -126, 32, 72);
+    limb(ctx, -9, -54, -12, 0, 15);
+    limb(ctx, 9, -54, 12, 0, 15);
+    // Both hands raised high in surrender / fear
+    limb(ctx, -14, -118, -38, -162 + tremble, 11);
+    limb(ctx, 14, -118, 38, -162 - tremble, 11);
+    return;
+  }
+
+  if (pose === 'knife_threat') {
+    const thrust = Math.sin(t * 8) * 14;
+    ctx.beginPath();
+    ctx.arc(0, -148, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-16, -126, 32, 72);
+    limb(ctx, -10, -54, -22, 0, 15);
+    limb(ctx, 10, -54, 24, 0, 15);
+    limb(ctx, -12, -116, -26, -86, 11);
+    limb(ctx, 12, -116, 46 + thrust, -108, 11);
+    // Gleaming knife blade
+    ctx.fillStyle = '#e2e8f0';
+    ctx.beginPath();
+    ctx.moveTo(48 + thrust, -112);
+    ctx.lineTo(94 + thrust, -116);
+    ctx.lineTo(54 + thrust, -102);
+    ctx.closePath();
+    ctx.fill();
+    return;
+  }
+
+  if (pose === 'phone_hold') {
+    ctx.beginPath();
+    ctx.arc(0, -148, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-16, -126, 32, 72);
+    limb(ctx, -9, -54, -11, 0, 15);
+    limb(ctx, 9, -54, 11, 0, 15);
+    limb(ctx, -14, -118, -22, -84, 11);
+    limb(ctx, 14, -118, 22, -144, 11);
+    // Glowing smartphone near ear
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(16, -154, 10, 18);
     return;
   }
 
@@ -955,6 +1072,280 @@ function drawCar(ctx: CanvasRenderingContext2D, t: number) {
   ctx.arc(-72, 10, 10, 0, Math.PI * 2);
   ctx.arc(72, 10, 10, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
+}
+
+function drawCrowd(ctx: CanvasRenderingContext2D, pose: ActorPose, t: number) {
+  // 3 staggered silhouettes moving together to create rich crowd energy
+  const members: [number, number, number, number][] = [
+    [-78, -6, 0.88, 0.3],
+    [0, 0, 0.98, 0],
+    [76, -4, 0.90, 0.7],
+  ];
+  for (const [ox, oy, sc, dt] of members) {
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(sc, sc);
+    drawMan(ctx, pose === 'idle' ? 'walk' : pose, t + dt);
+    ctx.restore();
+  }
+}
+
+function drawGhostShadow(ctx: CanvasRenderingContext2D, t: number) {
+  const floatY = Math.sin(t * 3.5) * 14;
+  ctx.save();
+  ctx.translate(0, -115 + floatY);
+  ctx.globalAlpha = 0.72 + Math.sin(t * 5) * 0.15;
+  ctx.fillStyle = '#05070c';
+  ctx.beginPath();
+  ctx.arc(0, -45, 34, Math.PI, 0);
+  ctx.lineTo(44, 65);
+  ctx.quadraticCurveTo(22, 48, 0, 68);
+  ctx.quadraticCurveTo(-22, 48, -44, 65);
+  ctx.closePath();
+  ctx.fill();
+  // Eerie glowing eyes
+  ctx.fillStyle = '#e0f2fe';
+  ctx.beginPath();
+  ctx.arc(-11, -46, 4.5, 0, Math.PI * 2);
+  ctx.arc(11, -46, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawEmergencyVehicle(
+  ctx: CanvasRenderingContext2D,
+  t: number,
+  kind: 'police' | 'ambulance'
+) {
+  ctx.save();
+  const bounce = Math.sin(t * 20) * 1.8;
+  ctx.translate(0, -34 + bounce);
+
+  // Vehicle body
+  ctx.fillStyle = kind === 'ambulance' ? '#f1f5f9' : '#0f172a';
+  ctx.strokeStyle = '#020617';
+  ctx.lineWidth = 3;
+  if (kind === 'ambulance') {
+    ctx.beginPath();
+    ctx.roundRect(-130, -88, 255, 96, 10);
+    ctx.fill();
+    ctx.stroke();
+    // Red stripe & cross
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(-128, -32, 251, 14);
+    ctx.fillRect(-56, -74, 34, 10);
+    ctx.fillRect(-44, -86, 10, 34);
+    // Windshield
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(62, -76, 54, 34);
+  } else {
+    ctx.beginPath();
+    ctx.roundRect(-128, -44, 256, 50, 12);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-78, -42);
+    ctx.lineTo(-42, -92);
+    ctx.lineTo(48, -92);
+    ctx.lineTo(86, -42);
+    ctx.closePath();
+    ctx.fill();
+    // White police door stripe
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(-46, -40, 92, 34);
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.moveTo(-64, -44);
+    ctx.lineTo(-36, -82);
+    ctx.lineTo(42, -82);
+    ctx.lineTo(70, -44);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Flashing Red/Blue Roof Siren Lights!
+  const isRed = Math.sin(t * 18) > 0;
+  const sirenY = kind === 'ambulance' ? -98 : -102;
+  ctx.fillStyle = isRed ? '#ef4444' : '#3b82f6';
+  ctx.fillRect(-16, sirenY, 32, 12);
+  const glow = ctx.createRadialGradient(0, sirenY, 6, 0, sirenY, 130);
+  glow.addColorStop(0, isRed ? 'rgba(239,68,68,0.65)' : 'rgba(59,130,246,0.65)');
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(0, sirenY, 130, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Headlight beam
+  ctx.fillStyle = 'rgba(254, 240, 138, 0.32)';
+  ctx.beginPath();
+  ctx.moveTo(126, -24);
+  ctx.lineTo(270, -64);
+  ctx.lineTo(270, 22);
+  ctx.closePath();
+  ctx.fill();
+
+  // Wheels
+  ctx.fillStyle = '#030712';
+  ctx.beginPath();
+  ctx.arc(-74, 12, 24, 0, Math.PI * 2);
+  ctx.arc(74, 12, 24, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#94a3b8';
+  ctx.beginPath();
+  ctx.arc(-74, 12, 9, 0, Math.PI * 2);
+  ctx.arc(74, 12, 9, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+function drawWaterHose(ctx: CanvasRenderingContext2D, t: number) {
+  ctx.save();
+  // High-pressure white/cyan water stream arching across into flames
+  for (let i = 0; i < 14; i++) {
+    const p = ((i / 14) + t * 2.2) % 1;
+    const x = p * 260;
+    const y = -Math.sin(p * Math.PI) * 58 + Math.sin(t * 20 + i) * 5;
+    const r = 6 + p * 18;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(224, 242, 254, 0.85)' : 'rgba(56, 189, 248, 0.65)';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawDoorBreak(ctx: CanvasRenderingContext2D, progress: number) {
+  const burst = Math.min(1, progress * 2.2);
+  ctx.save();
+  ctx.fillStyle = '#78350f';
+  ctx.strokeStyle = '#290f02';
+  ctx.lineWidth = 3;
+  const shards: [number, number, number, number, number][] = [
+    [-20 - burst * 60, -90 - burst * 35, -0.6 - burst, 58, 16],
+    [10 + burst * 85, -60 - burst * 20, 0.5 + burst, 64, 18],
+    [25 + burst * 110, -15 + burst * 25, -0.8 + burst * 1.4, 52, 14],
+    [-10 + burst * 70, 25 + burst * 45, 0.9 - burst, 48, 15],
+  ];
+  for (const [x, y, rot, sw, sh] of shards) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+    ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function drawPhoneCall(ctx: CanvasRenderingContext2D, t: number, label: string) {
+  ctx.save();
+  const pulse = 1 + Math.sin(t * 10) * 0.08;
+  ctx.scale(pulse, pulse);
+  // Glowing signal waves
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 4;
+  for (let i = 1; i <= 3; i++) {
+    const r = 24 + (((t * 45 + i * 18) % 54));
+    ctx.globalAlpha = Math.max(0, 1 - r / 80);
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // Pill badge
+  ctx.fillStyle = '#0f172a';
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(-56, -24, 112, 48, 24);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 26px "Inter", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, 0, 1);
+  ctx.restore();
+}
+
+function drawExplosion(ctx: CanvasRenderingContext2D, progress: number, t: number) {
+  const s = 0.5 + Math.sin(Math.min(1, progress * 1.6) * Math.PI * 0.65) * 1.25;
+  ctx.save();
+  ctx.scale(s, s);
+  // Spiky fiery blast
+  ctx.fillStyle = '#ea580c';
+  ctx.beginPath();
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2 + t * 0.8;
+    const r = i % 2 === 0 ? 115 : 58;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#fef08a';
+  ctx.beginPath();
+  ctx.arc(0, 0, 52, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawDustCloud(ctx: CanvasRenderingContext2D, t: number) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(226, 214, 190, 0.62)';
+  for (let i = 0; i < 4; i++) {
+    const p = ((t * 1.8 + i * 0.25) % 1);
+    ctx.globalAlpha = (1 - p) * 0.65;
+    ctx.beginPath();
+    ctx.arc(-p * 75, -p * 28 - 10, 16 + p * 22, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawMoneyBag(ctx: CanvasRenderingContext2D) {
+  ctx.save();
+  ctx.fillStyle = '#b45309';
+  ctx.strokeStyle = '#451a03';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.ellipse(0, -24, 34, 32, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#fef08a';
+  ctx.font = '900 30px "Inter", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('$', 0, -22);
+  ctx.restore();
+}
+
+function drawTextCallout(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  t: number,
+  flipped: boolean
+) {
+  const pop = Math.min(1, t / 0.22);
+  const s = 0.4 + Math.sin(pop * Math.PI * 0.65) * 0.72;
+  ctx.save();
+  if (flipped) ctx.scale(-1, 1); // never mirror text!
+  ctx.scale(s, s);
+  ctx.font = '900 32px "Anton", "Inter", sans-serif';
+  const tw = Math.max(90, ctx.measureText(text).width + 38);
+  ctx.fillStyle = '#ef4444';
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.roundRect(-tw / 2, -26, tw, 52, 12);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 0, 1);
   ctx.restore();
 }
 

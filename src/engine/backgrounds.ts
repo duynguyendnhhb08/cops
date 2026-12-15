@@ -60,6 +60,18 @@ export function drawBackground(
     case 'indoor_house':
       drawIndoorHouse(ctx, w, h, t);
       break;
+    case 'hospital_room':
+      drawHospitalRoom(ctx, w, h, t);
+      break;
+    case 'school_campus':
+      drawSchoolCampus(ctx, w, h, t);
+      break;
+    case 'snow_mountain':
+      drawSnowMountain(ctx, w, h, t);
+      break;
+    case 'office_bank':
+      drawOfficeBank(ctx, w, h, t);
+      break;
     default:
       drawRiverbank(ctx, w, h, t);
   }
@@ -110,6 +122,17 @@ export function drawWeatherAtmosphere(
         ctx.lineTo(w * 0.59, h * 0.42);
         ctx.stroke();
       }
+    }
+  } else if (weather === 'snow') {
+    ctx.fillStyle = 'rgba(220, 238, 255, 0.14)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    for (let i = 0; i < 75; i++) {
+      const sx = ((i * 67 + Math.sin(t * 1.4 + i) * 30 + t * 28) % w + w) % w;
+      const sy = ((i * 113 + t * (95 + (i % 4) * 28)) % h);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 2 + (i % 3) * 1.2, 0, Math.PI * 2);
+      ctx.fill();
     }
   } else if (weather === 'fog') {
     // Creeping misty fog layers
@@ -511,22 +534,45 @@ function drawJungleVillage(ctx: CanvasRenderingContext2D, w: number, h: number, 
     ctx.fill();
   }
 
-  // Earthy ground & dirt path
+  // Earthy ground & dirt path with depth shading + foreground foliage
   const ground = ctx.createLinearGradient(0, h * 0.53, 0, h);
-  ground.addColorStop(0, '#7d9e4f');
-  ground.addColorStop(0.35, '#9ab55c');
-  ground.addColorStop(1, '#68823c');
+  ground.addColorStop(0, '#6e9440');
+  ground.addColorStop(0.35, '#88aa4e');
+  ground.addColorStop(1, '#4b6327');
   ctx.fillStyle = ground;
   ctx.fillRect(0, h * 0.53, w, h * 0.47);
 
   ctx.fillStyle = '#c49a6c';
   ctx.beginPath();
-  ctx.moveTo(w * 0.38, h * 0.55);
-  ctx.quadraticCurveTo(w * 0.55, h * 0.72, w * 0.15, h);
-  ctx.lineTo(w * 0.85, h);
-  ctx.quadraticCurveTo(w * 0.65, h * 0.72, w * 0.54, h * 0.55);
+  ctx.moveTo(w * 0.40, h * 0.54);
+  ctx.quadraticCurveTo(w * 0.55, h * 0.72, w * 0.12, h);
+  ctx.lineTo(w * 0.88, h);
+  ctx.quadraticCurveTo(w * 0.65, h * 0.72, w * 0.54, h * 0.54);
   ctx.closePath();
   ctx.fill();
+
+  // Animated distant birds gliding in sky
+  ctx.strokeStyle = 'rgba(30, 50, 40, 0.55)';
+  ctx.lineWidth = 2;
+  for (let b = 0; b < 3; b++) {
+    const bx = ((w * (0.2 + b * 0.22) + t * 24) % (w * 1.2)) - w * 0.1;
+    const by = h * (0.14 + b * 0.04) + Math.sin(t * 4 + b) * 5;
+    const wing = Math.sin(t * 9 + b) * 5;
+    ctx.beginPath();
+    ctx.moveTo(bx - 10, by + wing);
+    ctx.quadraticCurveTo(bx - 4, by - 4, bx, by);
+    ctx.quadraticCurveTo(bx + 4, by - 4, bx + 10, by + wing);
+    ctx.stroke();
+  }
+
+  // Foreground dark framing leaves at bottom corners for cinematic depth
+  ctx.fillStyle = '#16381c';
+  for (let i = 0; i < 6; i++) {
+    const fx = i < 3 ? w * (i * 0.09) : w * (0.76 + (i - 3) * 0.09);
+    ctx.beginPath();
+    ctx.arc(fx, h * 0.99, w * 0.095, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 function drawNightRoad(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
@@ -633,13 +679,39 @@ function drawVillageSquare(ctx: CanvasRenderingContext2D, w: number, h: number, 
     ctx.fillRect(w * (i / 15), h * 0.56, w * 0.012, h * 0.055);
   }
 
-  // Dusty village ground
+  // Dusty village ground with perspective path, warm sun glow & foreground shrubs
   const g = ctx.createLinearGradient(0, h * 0.58, 0, h);
   g.addColorStop(0, '#d9b97b');
-  g.addColorStop(0.6, '#c29b59');
-  g.addColorStop(1, '#8c6b36');
+  g.addColorStop(0.55, '#c29b59');
+  g.addColorStop(1, '#7c5d2c');
   ctx.fillStyle = g;
   ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+  // Winding village cobblestone/dirt road
+  ctx.fillStyle = 'rgba(255, 240, 200, 0.25)';
+  ctx.beginPath();
+  ctx.moveTo(w * 0.42, h * 0.58);
+  ctx.quadraticCurveTo(w * 0.56, h * 0.75, w * 0.22, h);
+  ctx.lineTo(w * 0.78, h);
+  ctx.quadraticCurveTo(w * 0.64, h * 0.75, w * 0.58, h * 0.58);
+  ctx.closePath();
+  ctx.fill();
+
+  // Tall palm/village trees flanking edges for depth
+  ctx.fillStyle = '#3f6212';
+  ctx.beginPath();
+  ctx.arc(w * 0.02, h * 0.42, w * 0.14, 0, Math.PI * 2);
+  ctx.arc(w * 0.98, h * 0.44, w * 0.15, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Foreground framing grass silhouettes
+  ctx.fillStyle = '#3b2b14';
+  for (let i = 0; i < 6; i++) {
+    const gx = i < 3 ? w * (i * 0.08) : w * (0.78 + (i - 3) * 0.08);
+    ctx.beginPath();
+    ctx.arc(gx, h * 0.99, w * 0.08, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 function drawDeepForest(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
@@ -927,4 +999,224 @@ function drawIndoorHouse(ctx: CanvasRenderingContext2D, w: number, h: number, t:
   ctx.fillStyle = '#451a03';
   ctx.fillRect(0, h * 0.74, w, h * 0.012);
 }
+
+function drawHospitalRoom(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  // Sterile cool hospital room wall
+  const wall = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+  wall.addColorStop(0, '#cbd5e1');
+  wall.addColorStop(1, '#94a3b8');
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, w, h * 0.74);
+
+  // Accent stripe on hospital wall
+  ctx.fillStyle = '#0284c7';
+  ctx.fillRect(0, h * 0.48, w, h * 0.025);
+
+  // Red cross wall sign
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(w * 0.47, h * 0.14, w * 0.06, h * 0.014);
+  ctx.fillRect(w * 0.493, h * 0.125, w * 0.014, h * 0.044);
+
+  // Live Animated ECG Heartbeat Monitor (right side)
+  const mx = w * 0.62;
+  const my = h * 0.26;
+  const mw = w * 0.30;
+  const mh = h * 0.14;
+  ctx.fillStyle = '#0f172a';
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 4;
+  ctx.fillRect(mx, my, mw, mh);
+  ctx.strokeRect(mx, my, mw, mh);
+
+  // Animated green ECG pulse waveform
+  ctx.strokeStyle = '#22c55e';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const px = mx + (mw * i) / 40;
+    const phase = ((i / 40) * 2 - t * 1.4) % 1;
+    const absP = ((phase % 1) + 1) % 1;
+    let dy = 0;
+    if (absP > 0.42 && absP < 0.47) dy = -mh * 0.34;
+    else if (absP >= 0.47 && absP < 0.52) dy = mh * 0.22;
+    else if (absP >= 0.52 && absP < 0.57) dy = -mh * 0.12;
+    const py = my + mh * 0.55 + dy;
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Hospital bed silhouette on left-center
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(w * 0.14, h * 0.62, w * 0.44, h * 0.07);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillRect(w * 0.24, h * 0.62, w * 0.34, h * 0.05);
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(w * 0.12, h * 0.56, w * 0.03, h * 0.20);
+  ctx.fillRect(w * 0.56, h * 0.60, w * 0.03, h * 0.16);
+  ctx.fillRect(w * 0.12, h * 0.68, w * 0.47, h * 0.025);
+
+  // Tiled hospital floor
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(0, h * 0.74, w, h * 0.26);
+}
+
+function drawSchoolCampus(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+  sky.addColorStop(0, '#38bdf8');
+  sky.addColorStop(1, '#e0f2fe');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h * 0.60);
+
+  // Main School Building
+  ctx.fillStyle = '#f59e0b';
+  ctx.fillRect(w * 0.08, h * 0.34, w * 0.84, h * 0.30);
+  ctx.fillStyle = '#b91c1c';
+  ctx.beginPath();
+  ctx.moveTo(w * 0.04, h * 0.35);
+  ctx.lineTo(w * 0.5, h * 0.24);
+  ctx.lineTo(w * 0.96, h * 0.35);
+  ctx.closePath();
+  ctx.fill();
+
+  // Classroom windows grid
+  ctx.fillStyle = '#1e293b';
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 5; c++) {
+      ctx.fillRect(w * (0.14 + c * 0.15), h * (0.40 + r * 0.10), w * 0.10, h * 0.065);
+    }
+  }
+  // School Clock
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(w * 0.5, h * 0.31, w * 0.04, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Waving Flagpole
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(w * 0.86, h * 0.22, w * 0.012, h * 0.44);
+  ctx.fillStyle = '#ef4444';
+  const wave = Math.sin(t * 6) * 8;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.87, h * 0.23);
+  ctx.quadraticCurveTo(w * 0.93, h * 0.23 + wave, w * 0.99, h * 0.24);
+  ctx.lineTo(w * 0.99, h * 0.29);
+  ctx.quadraticCurveTo(w * 0.93, h * 0.28 + wave, w * 0.87, h * 0.29);
+  ctx.closePath();
+  ctx.fill();
+
+  // Courtyard ground
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(0, h * 0.64, w, h * 0.36);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(0, h * 0.64, w, h * 0.012);
+}
+
+function drawSnowMountain(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.62);
+  sky.addColorStop(0, '#1e3a5f');
+  sky.addColorStop(0.55, '#64748b');
+  sky.addColorStop(1, '#cbd5e1');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h * 0.66);
+
+  // Snow-capped jagged peaks
+  ctx.fillStyle = '#475569';
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.64);
+  ctx.lineTo(w * 0.26, h * 0.22);
+  ctx.lineTo(w * 0.52, h * 0.50);
+  ctx.lineTo(w * 0.78, h * 0.18);
+  ctx.lineTo(w, h * 0.54);
+  ctx.lineTo(w, h * 0.66);
+  ctx.closePath();
+  ctx.fill();
+
+  // White snow caps
+  ctx.fillStyle = '#f8fafc';
+  ctx.beginPath();
+  ctx.moveTo(w * 0.26, h * 0.22);
+  ctx.lineTo(w * 0.16, h * 0.38);
+  ctx.lineTo(w * 0.26, h * 0.34);
+  ctx.lineTo(w * 0.35, h * 0.39);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(w * 0.78, h * 0.18);
+  ctx.lineTo(w * 0.68, h * 0.35);
+  ctx.lineTo(w * 0.78, h * 0.31);
+  ctx.lineTo(w * 0.88, h * 0.36);
+  ctx.closePath();
+  ctx.fill();
+
+  // Snow-drifted pine silhouettes
+  ctx.fillStyle = '#1e293b';
+  for (let i = 0; i < 9; i++) {
+    const px = w * (0.04 + i * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(px, h * 0.46);
+    ctx.lineTo(px - w * 0.06, h * 0.65);
+    ctx.lineTo(px + w * 0.06, h * 0.65);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Snowy slope ground
+  const snowG = ctx.createLinearGradient(0, h * 0.64, 0, h);
+  snowG.addColorStop(0, '#f1f5f9');
+  snowG.addColorStop(0.55, '#cbd5e1');
+  snowG.addColorStop(1, '#94a3b8');
+  ctx.fillStyle = snowG;
+  ctx.fillRect(0, h * 0.64, w, h * 0.36);
+
+  // Subtle blowing snow wind streak
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 8; i++) {
+    const lx = ((i * 130 + t * 240) % (w + 120)) - 60;
+    const ly = h * (0.68 + (i % 4) * 0.07);
+    ctx.beginPath();
+    ctx.moveTo(lx, ly);
+    ctx.lineTo(lx + 45, ly - 5);
+    ctx.stroke();
+  }
+}
+
+function drawOfficeBank(ctx: CanvasRenderingContext2D, w: number, h: number, t: number) {
+  // Modern interior wall
+  const wall = ctx.createLinearGradient(0, 0, 0, h * 0.74);
+  wall.addColorStop(0, '#1e293b');
+  wall.addColorStop(1, '#334155');
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, w, h * 0.74);
+
+  // Overhead fluorescent light bars
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(w * 0.16, h * 0.08, w * 0.26, h * 0.015);
+  ctx.fillRect(w * 0.58, h * 0.08, w * 0.26, h * 0.015);
+
+  // Blinking CCTV Security Camera top-right!
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(w * 0.80, h * 0.16, w * 0.12, h * 0.032);
+  if (Math.sin(t * 5) > 0) {
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath();
+    ctx.arc(w * 0.82, h * 0.175, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Bank / Store Service Counter & Glass Partition
+  ctx.fillStyle = 'rgba(186, 230, 253, 0.25)';
+  ctx.fillRect(w * 0.10, h * 0.42, w * 0.80, h * 0.18);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(w * 0.10, h * 0.42, w * 0.80, h * 0.18);
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(w * 0.08, h * 0.60, w * 0.84, h * 0.14);
+
+  // Polished marble floor
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(0, h * 0.74, w, h * 0.26);
+}
+
 

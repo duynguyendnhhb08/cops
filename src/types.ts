@@ -11,6 +11,10 @@ export type BackgroundPreset =
   | 'mountain_bridge'
   | 'city_alley'
   | 'indoor_house'
+  | 'hospital_room'
+  | 'school_campus'
+  | 'snow_mountain'
+  | 'office_bank'
   | 'custom';
 
 export type CameraShotPreset =
@@ -27,6 +31,7 @@ export type WeatherAtmosphere =
   | 'none'
   | 'rain'
   | 'storm'
+  | 'snow'
   | 'fog'
   | 'fire_glow'
   | 'blood_vignette';
@@ -49,6 +54,8 @@ export type ActorType =
   | 'child'
   | 'police'
   | 'thief'
+  | 'crowd'
+  | 'ghost_shadow'
   | 'dog'
   | 'elephant'
   | 'tiger'
@@ -58,11 +65,20 @@ export type ActorType =
   | 'shark'
   | 'wolf'
   | 'car'
+  | 'police_car'
+  | 'ambulance'
   | 'helicopter'
   | 'boat'
   | 'coffin'
   | 'tombstone'
   | 'fire'
+  | 'water_hose'
+  | 'door_break'
+  | 'phone_call'
+  | 'explosion'
+  | 'dust_cloud'
+  | 'money_bag'
+  | 'text_callout'
   | 'censor_mosaic'
   | 'blood_pool'
   | 'question_mark'
@@ -83,6 +99,9 @@ export type ActorPose =
   | 'fallen'
   | 'dig'
   | 'mourn'
+  | 'hands_up'
+  | 'knife_threat'
+  | 'phone_hold'
   | 'hammer_attack'
   | 'spear_attack'
   | 'rifle_aim'
@@ -119,6 +138,7 @@ export interface StoryActor {
   zIndex: number;
   collarColor?: string;
   carryBasket?: boolean;
+  calloutText?: string;
   mosaicWidth?: number;
   mosaicHeight?: number;
   mosaicBlockSize?: number;

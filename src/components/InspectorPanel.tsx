@@ -37,6 +37,9 @@ const POSES_BY_TYPE: Record<string, { value: ActorPose; label: string }[]> = {
   man: [
     { value: 'walk', label: 'Walk' },
     { value: 'run', label: 'Run / Flee' },
+    { value: 'hands_up', label: 'Hands Up / Surrender' },
+    { value: 'knife_threat', label: 'Hold Knife / Threat' },
+    { value: 'phone_hold', label: 'Call 113 / Phone' },
     { value: 'dig', label: 'Dig Grave (Shovel)' },
     { value: 'mourn', label: 'Mourn / Cry' },
     { value: 'hammer_attack', label: 'Swing Hammer' },
@@ -59,8 +62,15 @@ const POSES_BY_TYPE: Record<string, { value: ActorPose; label: string }[]> = {
   thief: [
     { value: 'walk', label: 'Sneak / Stalk' },
     { value: 'run', label: 'Run / Flee' },
+    { value: 'knife_threat', label: 'Knife Threat' },
+    { value: 'hands_up', label: 'Hands Up / Surrender' },
     { value: 'kneel', label: 'Arrested / Kneel' },
     { value: 'idle', label: 'Shadowy Stand' },
+  ],
+  crowd: [
+    { value: 'walk', label: 'Crowd Walking' },
+    { value: 'run', label: 'Crowd Running' },
+    { value: 'hands_up', label: 'Crowd Cheering / Scared' },
   ],
   dog: [
     { value: 'animal_walk', label: 'Walk / Run' },
@@ -561,6 +571,10 @@ export const InspectorPanel: React.FC<Props> = ({
                       <option value="ocean_boat">Open Ocean / Sea</option>
                       <option value="night_road">Night Highway & Moon</option>
                       <option value="city_alley">City Night Alley</option>
+                      <option value="office_bank">Bank / Office / Store</option>
+                      <option value="hospital_room">Hospital Room (ECG Monitor)</option>
+                      <option value="school_campus">School Campus</option>
+                      <option value="snow_mountain">Snow Mountain</option>
                       <option value="indoor_house">Indoor Wooden Cabin</option>
                       <option value="cliff_graveyard">Sunset Cliff Graveyard</option>
                       <option value="custom">Custom Uploaded Background</option>
@@ -612,6 +626,7 @@ export const InspectorPanel: React.FC<Props> = ({
                         <option value="none">Clear / None</option>
                         <option value="rain">Rain</option>
                         <option value="storm">Thunderstorm + Lightning</option>
+                        <option value="snow">Falling Snow</option>
                         <option value="fog">Mysterious Fog</option>
                         <option value="fire_glow">Fire Glow + Embers</option>
                         <option value="blood_vignette">Red Danger Vignette</option>
@@ -1009,6 +1024,23 @@ export const InspectorPanel: React.FC<Props> = ({
                     </div>
 
                     {/* Actor-specific Extras */}
+                    {(selectedActor.type === 'text_callout' || selectedActor.type === 'phone_call') && (
+                      <div className="field">
+                        <label>Callout Label Text</label>
+                        <input
+                          className="input"
+                          placeholder="e.g. RẦM!! / 113! / CỨU VỚI!"
+                          value={selectedActor.calloutText || ''}
+                          onChange={(e) =>
+                            onUpdateActor(selectedActor.id, (a) => ({
+                              ...a,
+                              calloutText: e.target.value,
+                            }))
+                          }
+                        />
+                      </div>
+                    )}
+
                     {selectedActor.type === 'woman' && (
                       <label className="checkbox-row">
                         <input

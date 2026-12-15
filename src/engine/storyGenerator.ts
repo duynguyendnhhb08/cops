@@ -18,6 +18,7 @@ export interface StoryGeneratorOptions {
   includeHook: boolean;
   includeSubtitles: boolean;
   includeCensor: boolean;
+  fastPacing?: boolean;
   geminiApiKey?: string;
 }
 
@@ -27,13 +28,19 @@ export type BeatArchetype =
   | 'meeting_dialogue'
   | 'discovery_suspense'
   | 'intruder_hiding'
+  | 'door_break_in'
+  | 'robbery_threat'
+  | 'call_for_help'
   | 'conflict_attack'
   | 'villagers_group'
   | 'chase_escape'
   | 'vehicle_drive'
+  | 'explosion_crash'
   | 'water_boat'
   | 'fire_disaster'
+  | 'fire_extinguish'
   | 'rescue_heroic'
+  | 'hospital_recovery'
   | 'police_arrival'
   | 'shootout_climax'
   | 'funeral_memorial'
@@ -63,6 +70,7 @@ export interface ScriptBeatPlan {
   actorsInBeat: ActorType[];
   castLabels: string[];
   hasViolence: boolean;
+  calloutText?: string;
 }
 
 export interface ScriptPlan {
@@ -89,34 +97,34 @@ export interface SampleStory {
 
 export const SAMPLE_STORIES: SampleStory[] = [
   {
+    id: 'bank-robbery-vn',
+    label: 'Cướp ngân hàng & Cảnh sát vây bắt (VN)',
+    emoji: '🏦',
+    text: `Tại Việt Nam, buổi chiều yên tĩnh bên trong phòng giao dịch ngân hàng. Bất ngờ một tên cướp trùm đầu xông vào rút dao uy hiếp nhân viên giơ hai tay lên để lấy túi tiền. Một người dân nhanh trí nấp phía sau lén bấm điện thoại gọi cảnh sát 113 kêu cứu. Tên cướp ôm túi tiền chạy trốn ra con hẻm phố đêm đầy mưa. Ngay lập tức xe cảnh sát hú còi lao tới, cảnh sát rọi đèn pin bao vây bắt giữ tên cướp ngay tại chỗ.`,
+  },
+  {
     id: 'thief-rain-vn',
-    label: 'Kẻ trộm đêm mưa & Cảnh sát (Việt Nam)',
+    label: 'Kẻ trộm phá cửa đêm bão (Việt Nam)',
     emoji: '🕵️',
-    text: `Tại Việt Nam, một người phụ nữ sống một mình trong ngôi nhà gỗ yên tĩnh. Đêm hôm đó trời đổ mưa bão sấm sét dữ dội, cô bỗng nghe tiếng động lạ ngoài cửa sổ và giật mình nghi ngờ. Một kẻ trộm mặc áo trùm đầu đang rình rập tìm cách đột nhập bên ngoài trong khi cô hoảng sợ khóa cửa trốn trong nhà. Kẻ trộm phá cửa xông vào khiến cô vùng chạy ra con hẻm phố đêm kêu cứu. May mắn cảnh sát kịp thời lao tới rọi đèn pin bao vây và bắt giữ tên trộm, người phụ nữ bình an trở về.`,
+    text: `Tại Việt Nam, một người phụ nữ sống một mình trong ngôi nhà gỗ yên tĩnh. Đêm hôm đó trời đổ mưa bão sấm sét dữ dội, cô bỗng nghe tiếng động lạ ngoài cửa sổ và giật mình nghi ngờ. Một kẻ trộm mặc áo trùm đầu đang rình rập tìm cách đột nhập bên ngoài trong khi cô hoảng sợ trốn trong nhà. Kẻ trộm đạp phá cửa xông vào khiến cô vội gọi 113 rồi vùng chạy ra con hẻm phố đêm kêu cứu. May mắn xe cảnh sát kịp thời lao tới bao vây bắt giữ tên trộm, người phụ nữ bình an trở về.`,
   },
   {
     id: 'dog-fire-rescue',
     label: 'Chú chó cứu em bé khỏi đám cháy',
     emoji: '🐕',
-    text: `Ở một ngôi làng nhỏ yên bình, một cậu bé đang vui đùa cùng chú chó trung thành trước sân nhà. Chiều hôm đó bất ngờ một đám cháy lớn bùng phát dữ dội kèm khói lửa bao trùm căn nhà gỗ. Cậu bé bị mắc kẹt hoảng loạn bên trong, còn chú chó chạy khắp làng sủa vang cầu cứu dân làng. Dân làng và đội cứu hộ nhanh chóng chạy tới dập lửa và giải cứu cậu bé an toàn. Cuối cùng cậu bé và chú chó đoàn tụ hạnh phúc trong niềm vui vỡ òa của cả làng.`,
+    text: `Ở một ngôi làng nhỏ yên bình, một cậu bé đang vui đùa cùng chú chó trung thành trước sân nhà. Chiều hôm đó bất ngờ một vụ nổ và đám cháy lớn bùng phát dữ dội bao trùm căn nhà gỗ. Cậu bé bị mắc kẹt hoảng loạn bên trong, còn chú chó chạy khắp làng sủa vang cầu cứu cả làng. Cả làng và đội cứu hộ mang vòi phun nước tới dập lửa giải cứu cậu bé rồi xe cứu thương đưa em vào bệnh viện cấp cứu. Cuối cùng cậu bé hồi phục và đoàn tụ hạnh phúc cùng chú chó giữa niềm vui của cả làng.`,
+  },
+  {
+    id: 'snow-ghost-mountain',
+    label: 'Bão tuyết & Bóng ma núi cao',
+    emoji: '❄️',
+    text: `Một người đàn ông đi bộ leo núi tuyết giữa cơn bão tuyết trắng xóa đầy sương mù. Bất ngờ anh nhìn thấy một bóng ma mờ ảo lơ lửng phía trước khiến anh hoảng sợ bỏ chạy qua cây cầu treo trên núi. Anh vội gọi điện cầu cứu đội cứu hộ giữa trời tuyết rơi dày đặc. Cuối cùng trực thăng cứu hộ bay tới rọi đèn tìm thấy và đưa anh trở về an toàn.`,
   },
   {
     id: 'tiger-storm-india',
     label: 'Hổ dữ đêm bão & Trực thăng (Ấn Độ)',
     emoji: '🐯',
-    text: `Ở Ấn Độ, một người phụ nữ đi bộ qua khu làng yên bình vào buổi chiều. Khi cô bước vào rừng sâu đầy sương mù, cô bỗng nghe tiếng động lạ và dừng lại nhìn quanh. Bất ngờ một con hổ dữ lao ra tấn công dữ dội trong tiếng gầm kinh hoàng. Dân làng cầm búa và giáo chạy vào rừng giải cứu nhưng bị con hổ đuổi phải chạy qua cây cầu treo trên núi. Đêm đó trời đổ mưa bão sấm sét, người dân phải trốn trong nhà gỗ trong khi con hổ rình rập bên ngoài. Sáng hôm sau trực thăng cứu hộ và cảnh sát soi đèn tìm kiếm rồi đội thợ săn mang súng trường bắn hạ con hổ.`,
-  },
-  {
-    id: 'night-car-usa',
-    label: 'Bóng đen bí ẩn trên đường đêm (Mỹ)',
-    emoji: '🚗',
-    text: `Tại Mỹ, một tài xế lái chiếc ô tô một mình trên con đường cao tốc ban đêm đầy sương mù. Bỗng nhiên một kẻ lạ mặt bí ẩn xuất hiện đứng chặn giữa đường khiến chiếc xe phanh gấp. Tài xế bước xuống hỏi chuyện nhưng kẻ lạ đột ngột lao tới truy đuổi khiến anh phải bỏ chạy vào rừng sâu. Sau đó cảnh sát có mặt rọi đèn tìm kiếm khắp khu rừng suốt đêm. Nhưng kẻ lạ mặt đã biến mất hoàn toàn trong màn sương mù bí ẩn không để lại dấu vết.`,
-  },
-  {
-    id: 'elephant-indo',
-    label: 'Voi nổi giận báo thù (Indonesia)',
-    emoji: '🐘',
-    text: `Ở Indonesia, một phụ nữ xách giỏ ra bờ sông giặt đồ bên chiếc thuyền gỗ. Một con voi nổi giận tiến lại và tấn công cô dữ dội. Dân làng cầm búa và giáo chạy tới đuổi đánh nhưng bị nó quay lại dọa phải bỏ chạy. Đến ngày đám tang trên vách đá nghĩa trang, con voi quay lại khiến người đào huyệt và thân nhân chạy tán loạn, rồi giẫm vỡ quan tài làm nứt vách đá. Cuối cùng, hai con voi xuất hiện ở bờ sông và bị nhóm thợ săn cầm súng bắn hạ.`,
+    text: `Ở Ấn Độ, một người phụ nữ đi bộ qua khu làng yên bình vào buổi chiều. Khi cô bước vào rừng sâu đầy sương mù, cô bỗng nghe tiếng động lạ và dừng lại nhìn quanh. Bất ngờ một con hổ dữ lao ra tấn công dữ dội trong tiếng gầm kinh hoàng. Dân làng cầm búa và giáo chạy vào rừng giải cứu nhưng bị con hổ đuổi phải chạy qua cây cầu treo trên núi. Đêm đó trời đổ mưa bão sấm sét, người dân trốn trong nhà gỗ trong khi con hổ rình rập bên ngoài. Sáng hôm sau trực thăng cứu hộ và cảnh sát soi đèn tìm kiếm rồi đội thợ săn mang súng trường bắn hạ con hổ.`,
   },
 ];
 
@@ -142,15 +150,21 @@ export const BG_LABELS: Record<BackgroundPreset, string> = {
   mountain_bridge: 'Cầu treo núi',
   city_alley: 'Phố đêm / Hẻm',
   indoor_house: 'Trong nhà gỗ',
+  hospital_room: 'Phòng bệnh viện (ECG)',
+  school_campus: 'Trường học',
+  snow_mountain: 'Núi tuyết',
+  office_bank: 'Ngân hàng / Văn phòng',
   custom: 'Ảnh nền riêng',
 };
 
 const ACTOR_VI_LABELS: Partial<Record<ActorType, string>> = {
   woman: 'Người phụ nữ',
   man: 'Người đàn ông',
-  child: 'Em bé / Cậu bé',
+  child: 'Cậu bé / Học sinh',
   police: 'Cảnh sát / Cứu hộ',
-  thief: 'Kẻ lạ / Tên trộm',
+  thief: 'Kẻ trộm / Tên cướp',
+  crowd: 'Đám đông / Cả làng',
+  ghost_shadow: 'Bóng ma bí ẩn',
   dog: 'Chú chó',
   elephant: 'Con voi',
   tiger: 'Con hổ',
@@ -160,9 +174,16 @@ const ACTOR_VI_LABELS: Partial<Record<ActorType, string>> = {
   shark: 'Cá mập',
   wolf: 'Con sói',
   car: 'Ô tô',
+  police_car: 'Xe cảnh sát (còi)',
+  ambulance: 'Xe cứu thương',
   helicopter: 'Trực thăng',
   boat: 'Thuyền gỗ',
   fire: 'Đám cháy',
+  water_hose: 'Vòi phun dập lửa',
+  door_break: 'Phá cửa gỗ',
+  phone_call: 'Gọi 113 / Cầu cứu',
+  explosion: 'Vụ nổ',
+  money_bag: 'Túi tiền',
 };
 
 function stripAccents(input: string): string {
@@ -175,7 +196,12 @@ function stripAccents(input: string): string {
 }
 
 function hasAny(normText: string, keywords: string[]): boolean {
-  return keywords.some((kw) => normText.includes(kw));
+  const padded = ` ${normText.replace(/[^a-z0-9]+/g, ' ')} `;
+  return keywords.some((rawKw) => {
+    const kw = rawKw.trim();
+    if (!kw) return false;
+    return padded.includes(` ${kw} `);
+  });
 }
 
 function detectCountryStrict(norm: string): CountryInfo | null {
@@ -216,17 +242,15 @@ function detectGlobalCast(norm: string): {
   heroSubject: HeroSubject;
   castSummary: string[];
 } {
-  // 1. Protagonist strictly from script
   let protagonist: ActorType = 'man';
   if (hasAny(norm, ['cau be', 'em be', 'be gai', 'be trai', 'dua tre', 'hoc sinh', 'child', 'kid', 'boy'])) {
     protagonist = 'child';
   } else if (hasAny(norm, ['phu nu', 'co gai', 'nguoi me', 'ba lao', 'chi ', 'woman', 'girl', 'lady', 'giat'])) {
     protagonist = 'woman';
-  } else if (hasAny(norm, ['canh sat', 'tham tu', 'officer', 'police']) && !hasAny(norm, ['phu nu', 'dan ong', 'tai xe', 'cau be'])) {
+  } else if (hasAny(norm, ['canh sat', 'tham tu', 'officer', 'police']) && !hasAny(norm, ['phu nu', 'dan ong', 'tai xe', 'cau be', 'nhan vien'])) {
     protagonist = 'police';
   }
 
-  // 2. Companion (pet dog or second person)
   let companion: ActorType | null = null;
   if (hasAny(norm, ['chu cho', 'con cho', 'cho nha', 'cun ', 'cho trung thanh', 'dog', 'puppy'])) {
     companion = 'dog';
@@ -234,9 +258,9 @@ function detectGlobalCast(norm: string): {
     companion = protagonist === 'woman' ? 'man' : 'woman';
   }
 
-  // 3. Antagonist ONLY if actually mentioned in the script! (Never hallucinate an animal!)
   let antagonist: ActorType | null = null;
-  if (hasAny(norm, ['ca map', 'shark', 'jaws'])) antagonist = 'shark';
+  if (hasAny(norm, ['bong ma', 'con ma', 'ma am', 'linh hon', 'ghost', 'phantom', 'spirit'])) antagonist = 'ghost_shadow';
+  else if (hasAny(norm, ['ca map', 'shark', 'jaws'])) antagonist = 'shark';
   else if (hasAny(norm, ['ca sau', 'crocodile', 'alligator'])) antagonist = 'crocodile';
   else if (hasAny(norm, ['con soi', 'dan soi', 'cho soi', 'bay soi', 'soi du', 'wolf', 'wolves'])) antagonist = 'wolf';
   else if (hasAny(norm, ['con ho', 'ho du', 'ho vang', 'con cop', 'su tu', 'con bao', 'tiger', 'lion', 'leopard'])) antagonist = 'tiger';
@@ -247,7 +271,6 @@ function detectGlobalCast(norm: string): {
     antagonist = 'thief';
   }
 
-  // Hero visual subject for Title/Hook card
   let heroSubject: HeroSubject = 'human';
   if (
     antagonist === 'elephant' ||
@@ -260,21 +283,24 @@ function detectGlobalCast(norm: string): {
     antagonist === 'thief'
   ) {
     heroSubject = antagonist;
+  } else if (antagonist === 'ghost_shadow') {
+    heroSubject = 'mystery';
   } else if (companion === 'dog') {
     heroSubject = 'dog';
-  } else if (hasAny(norm, ['bi an', 'mystery', 'ghost', 'ma '])) {
-    heroSubject = 'mystery';
   }
 
   const castSummary: string[] = [];
   castSummary.push(ACTOR_VI_LABELS[protagonist] || protagonist);
   if (companion) castSummary.push(ACTOR_VI_LABELS[companion] || companion);
   if (antagonist) castSummary.push(ACTOR_VI_LABELS[antagonist] || antagonist);
-  if (hasAny(norm, ['canh sat', 'kiem lam', 'cuu ho', 'police', 'ranger', 'rescuer'])) {
+  if (hasAny(norm, ['xe canh sat', 'canh sat', 'kiem lam', 'cuu ho', 'police', 'ranger', 'rescuer'])) {
     castSummary.push('Cảnh sát / Cứu hộ');
   }
-  if (hasAny(norm, ['dan lang', 'nguoi dan', 'villager', 'crowd'])) {
-    castSummary.push('Dân làng');
+  if (hasAny(norm, ['dan lang', 'ca lang', 'dam dong', 'moi nguoi', 'villager', 'crowd'])) {
+    castSummary.push('Đám đông / Dân làng');
+  }
+  if (hasAny(norm, ['xe cuu thuong', 'benh vien', 'ambulance', 'hospital'])) {
+    castSummary.push('Cấp cứu / Bệnh viện');
   }
   if (hasAny(norm, ['tho san', 'hunter'])) {
     castSummary.push('Thợ săn');
@@ -291,7 +317,6 @@ function buildSmartTitle(
 ): string {
   if (customTitle && customTitle.trim()) return customTitle.trim().toUpperCase();
 
-  // If first line is explicitly a short title (e.g. "Tiêu đề: ..." or < 40 chars without period)
   const firstLine = rawText.split(/\r?\n/)[0]?.trim() || '';
   if (/^(tieu de|title)\s*:/i.test(stripAccents(firstLine))) {
     return firstLine.replace(/^[^:]+:/, '').trim().toUpperCase();
@@ -300,6 +325,8 @@ function buildSmartTitle(
     return firstLine.toUpperCase();
   }
 
+  if (hasAny(norm, ['cuop ngan hang', 'ngan hang', 'bank robbery'])) return 'BANK ROBBERY';
+  if (cast.antagonist === 'ghost_shadow') return 'MOUNTAIN GHOST';
   if (cast.antagonist === 'elephant') return 'ANGRY ELEPHANT';
   if (cast.antagonist === 'tiger') return 'ANGRY TIGER';
   if (cast.antagonist === 'bear') return 'ANGRY BEAR';
@@ -308,20 +335,17 @@ function buildSmartTitle(
   if (cast.antagonist === 'snake') return 'GIANT PYTHON';
   if (cast.antagonist === 'wolf') return 'WILD WOLF';
   if (cast.antagonist === 'thief') {
-    return hasAny(norm, ['duong dem', 'cao toc', 'o to', 'highway'])
-      ? 'MYSTERY ON NIGHT ROAD'
-      : 'THE NIGHT INTRUDER';
+    return hasAny(norm, ['pha cua', 'dot nhap', 'dem mua']) ? 'NIGHT BREAK-IN' : 'THE NIGHT INTRUDER';
   }
   if (cast.companion === 'dog' && hasAny(norm, ['cuu', 'dam chay', 'fire', 'save'])) {
     return 'HEROIC DOG RESCUE';
   }
-  if (hasAny(norm, ['dam chay', 'chay nha', 'fire'])) return 'FIRE RESCUE STORY';
-  if (hasAny(norm, ['tai nan', 'accident'])) return 'TRUE ACCIDENT STORY';
+  if (hasAny(norm, ['dam chay', 'chay nha', 'fire'])) return 'FIRE RESCUE';
   return 'TRUE STORY';
 }
 
 function detectEndingTone(norm: string): string {
-  if (hasAny(norm, ['doan tu', 'hanh phuc', 'binh an', 'song sot', 'an toan', 'duoc cuu', 'survived', 'reunited', 'safe'])) {
+  if (hasAny(norm, ['doan tu', 'hanh phuc', 'hoi phuc', 'binh an', 'song sot', 'an toan', 'duoc cuu', 'survived', 'reunited', 'safe'])) {
     return 'Giải cứu / Bình an';
   }
   if (hasAny(norm, ['bat giu', 'bi bat', 'cong an bat', 'canh sat bat', 'arrested'])) {
@@ -344,6 +368,18 @@ function detectBackgroundForBeat(
   prevBg: BackgroundPreset | null,
   antagonist: ActorType | null
 ): BackgroundPreset {
+  if (hasAny(norm, ['benh vien', 'cap cuu', 'phong benh', 'bac si', 'hospital', 'clinic', 'doctor'])) {
+    return 'hospital_room';
+  }
+  if (hasAny(norm, ['ngan hang', 'phong giao dich', 'van phong', 'cua hang', 'tiem vang', 'bank', 'office', 'store', 'shop'])) {
+    return 'office_bank';
+  }
+  if (hasAny(norm, ['truong hoc', 'lop hoc', 'san truong', 'school', 'classroom', 'campus'])) {
+    return 'school_campus';
+  }
+  if (hasAny(norm, ['nui tuyet', 'bao tuyet', 'tuyet roi', 'tuyet trang', 'snow', 'blizzard', 'glacier'])) {
+    return 'snow_mountain';
+  }
   if (hasAny(norm, ['dam tang', 'nghia trang', 'vach da', 'quan tai', 'dao huyet', 'funeral', 'grave', 'cliff'])) {
     return 'cliff_graveyard';
   }
@@ -381,13 +417,16 @@ function detectBackgroundForBeat(
 }
 
 function detectWeatherForBeat(norm: string): WeatherAtmosphere {
+  if (hasAny(norm, ['tuyet roi', 'bao tuyet', 'tuyet trang', 'snow', 'blizzard'])) {
+    return 'snow';
+  }
   if (hasAny(norm, ['sam set', 'mua bao', 'giong bao', 'con bao', 'storm', 'lightning', 'thunder'])) {
     return 'storm';
   }
-  if (hasAny(norm, ['troi mua', 'con mua', 'mua lon', 'dem mua', 'rain', 'drizzle'])) {
+  if (hasAny(norm, ['troi mua', 'con mua', 'mua lon', 'dem mua', 'day mua', 'rain', 'drizzle'])) {
     return 'rain';
   }
-  if (hasAny(norm, ['dam chay', 'chay lon', 'chay nha', 'chay rung', 'boc chay', 'dot lua', 'ngon lua', 'khoi lua', 'dap lua', 'fire', 'flame', 'burn'])) {
+  if (hasAny(norm, ['dam chay', 'chay lon', 'chay nha', 'chay rung', 'boc chay', 'dot lua', 'ngon lua', 'khoi lua', 'dap lua', 'vu no', 'fire', 'flame', 'burn'])) {
     return 'fire_glow';
   }
   if (hasAny(norm, ['suong mu', 'mo ao', 'am u', 'man suong', 'fog', 'mist'])) {
@@ -399,13 +438,15 @@ function detectWeatherForBeat(norm: string): WeatherAtmosphere {
   return 'none';
 }
 
-function splitScriptIntoBeats(raw: string): string[] {
+/**
+ * Splits complex multi-action sentences into fast, punchy visual cuts (so every action gets its own shot!).
+ */
+function splitScriptIntoDynamicCuts(raw: string, fastPacing: boolean): string[] {
   const lines = raw
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
 
-  // Drop explicit title line if present
   const contentLines =
     lines.length > 1 &&
     (/^(tieu de|title)\s*:/i.test(stripAccents(lines[0])) ||
@@ -413,21 +454,40 @@ function splitScriptIntoBeats(raw: string): string[] {
       ? lines.slice(1)
       : lines;
 
-  const sentences = contentLines
+  const baseSentences = contentLines
     .join('\n')
     .split(/(?:\r?\n)+|(?<=[.!?])\s+/)
     .map((s) => s.trim())
     .filter((s) => s.length > 4);
 
-  if (sentences.length <= 10) return sentences;
+  if (!fastPacing) return baseSentences.slice(0, 12);
 
-  // Group gracefully into max 10 beats so long scripts stay well-paced
-  const merged: string[] = [];
-  const step = Math.ceil(sentences.length / 10);
-  for (let i = 0; i < sentences.length; i += step) {
-    merged.push(sentences.slice(i, i + step).join(' '));
+  // Decompose long sentences (> 18 words) on strong Vietnamese/English action boundaries
+  const cuts: string[] = [];
+  const splitRegex = /\s+(?=(?:khiến |rồi |sau đó |nhưng |còn |trong khi |ngay lập tức |may mắn |cuối cùng |then |suddenly |however ))/i;
+
+  for (const s of baseSentences) {
+    const words = s.split(/\s+/);
+    if (words.length >= 19) {
+      const parts = s.split(splitRegex).map((p) => p.trim()).filter((p) => p.length > 8);
+      if (parts.length > 1) {
+        // Ensure no tiny orphan fragment
+        const merged: string[] = [];
+        for (const p of parts) {
+          if (merged.length > 0 && p.split(/\s+/).length < 6) {
+            merged[merged.length - 1] += ' ' + p;
+          } else {
+            merged.push(p);
+          }
+        }
+        cuts.push(...merged);
+        continue;
+      }
+    }
+    cuts.push(s);
   }
-  return merged;
+
+  return cuts.slice(0, 14);
 }
 
 function classifyBeatStrictly(
@@ -436,87 +496,187 @@ function classifyBeatStrictly(
   total: number,
   bg: BackgroundPreset,
   antagonist: ActorType | null
-): { archetype: BeatArchetype; actionLabel: string; hasViolence: boolean } {
-  // 1. Funeral / Graveyard
+): { archetype: BeatArchetype; actionLabel: string; hasViolence: boolean; calloutText?: string } {
+  // 1. Hospital / Ambulance Recovery
+  if (hasAny(norm, ['benh vien', 'cap cuu', 'xe cuu thuong', 'hoi phuc', 'hospital', 'ambulance'])) {
+    return {
+      archetype: 'hospital_recovery',
+      actionLabel: 'Cấp cứu / Bệnh viện',
+      hasViolence: false,
+      calloutText: hasAny(norm, ['xe cuu thuong', 'cap cuu']) ? 'CẤP CỨU!' : undefined,
+    };
+  }
+  // 2. Funeral / Graveyard
   if (hasAny(norm, ['dam tang', 'nghia trang', 'quan tai', 'vach da', 'dao huyet', 'funeral', 'grave', 'coffin'])) {
     return { archetype: 'funeral_memorial', actionLabel: 'Đám tang / Vách đá', hasViolence: false };
   }
-  // 2. Shootout — ONLY if guns/hunters/shooting explicitly appear in THIS beat!
-  if (hasAny(norm, ['sung', 'no sung', 'ban ha', 'ban duoi', 'tho san', 'rifle', 'gun', 'shoot'])) {
-    return { archetype: 'shootout_climax', actionLabel: 'Đấu súng / Bắn hạ', hasViolence: true };
+  // 3. Door Break-in / Smashing through door
+  if (hasAny(norm, ['pha cua', 'dap cua', 'xo cua', 'break door', 'kicked the door'])) {
+    return {
+      archetype: 'door_break_in',
+      actionLabel: 'Phá cửa xông vào!',
+      hasViolence: false,
+      calloutText: 'RẦM!!',
+    };
   }
-  // 3. Happy Reunion / Peace / Safe Return
+  // 4. Police Arrival / Siren / Arrest (check BEFORE robbery/chase so "cảnh sát bắt giữ tên cướp" ALWAYS renders police arrest!)
+  if (
+    hasAny(norm, ['xe canh sat', 'bat giu', 'bao vay', 'cong an bat', 'canh sat bat', 'hu coi', 'police car', 'arrest']) ||
+    (hasAny(norm, ['canh sat', 'cong an', 'police', 'officer']) &&
+      !hasAny(norm, ['goi canh sat', 'goi dien', 'goi 113', 'call police']))
+  ) {
+    const isArrest = hasAny(norm, ['bat giu', 'bao vay', 'bi bat', 'arrest']);
+    return {
+      archetype: 'police_arrival',
+      actionLabel: isArrest ? 'Xe cảnh sát vây bắt' : 'Cảnh sát tìm kiếm',
+      hasViolence: false,
+      calloutText: isArrest ? 'BẮT GIỮ!' : undefined,
+    };
+  }
+  // 5. Phone Call 113 / 911 / Calling for Help
+  if (hasAny(norm, ['dien thoai', 'goi 113', '113', '911', 'goi canh sat', 'goi dien', 'call police', 'phone'])) {
+    return {
+      archetype: 'call_for_help',
+      actionLabel: 'Gọi điện cầu cứu 113',
+      hasViolence: false,
+      calloutText: '113!',
+    };
+  }
+  // 6. Chase / Running Away (check BEFORE robbery_threat so "tên cướp ôm túi tiền chạy trốn" renders a real chase!)
+  if (hasAny(norm, ['bo chay', 'vung chay', 'chay tron', 'thao chay', 'truy duoi', 'boi chay', 'flee', 'escape', 'chase', 'running'])) {
+    return {
+      archetype: 'chase_escape',
+      actionLabel: 'Truy đuổi / Chạy trốn',
+      hasViolence: false,
+      calloutText: hasAny(norm, ['keu cuu', 'hoang so']) ? 'CỨU VỚI!' : undefined,
+    };
+  }
+  // 7. Robbery / Knife Threat (ONLY active threat verbs, never bare noun "tên cướp"!)
+  if (hasAny(norm, ['rut dao', 'cam dao', 'uy hiep', 'gio hai tay', 'cuop tien', 'cuop ngan hang', 'lay tui tien', 'robbery', 'knife', 'holdup'])) {
+    return {
+      archetype: 'robbery_threat',
+      actionLabel: 'Uy hiếp / Cướp tài sản',
+      hasViolence: false,
+      calloutText: 'ĐỨNG IM!',
+    };
+  }
+  // 6. Shootout — ONLY when guns/hunters/shooting explicitly appear
+  if (hasAny(norm, ['sung', 'no sung', 'ban ha', 'ban duoi', 'tho san', 'rifle', 'gun', 'shoot'])) {
+    return {
+      archetype: 'shootout_climax',
+      actionLabel: 'Đấu súng / Bắn hạ',
+      hasViolence: true,
+      calloutText: 'BẮN!',
+    };
+  }
+  // 7. Fire Extinguish / Firefighting
+  if (hasAny(norm, ['dap lua', 'voi phun', 'cuu hoa', 'extinguish', 'firefighter'])) {
+    return {
+      archetype: 'fire_extinguish',
+      actionLabel: 'Phun nước dập lửa & Giải cứu',
+      hasViolence: false,
+      calloutText: 'DẬP LỬA!',
+    };
+  }
+  // 8. Explosion / Crash
+  if (hasAny(norm, ['vu no', 'phat no', 'no lon', 'do sap', 'explosion', 'blast'])) {
+    return {
+      archetype: 'explosion_crash',
+      actionLabel: 'Vụ nổ & Cháy lớn',
+      hasViolence: false,
+      calloutText: 'BÙM!!',
+    };
+  }
+  // 9. Happy Reunion / Peace / Safe Return
   if (
     index >= total - 2 &&
     hasAny(norm, ['doan tu', 'hanh phuc', 'binh an', 'niem vui', 'tro ve', 'an toan', 'reunited', 'happy', 'safe']) &&
-    !hasAny(norm, ['bat giu', 'canh sat', 'dap lua', 'giai cuu'])
+    !hasAny(norm, ['bat giu', 'canh sat', 'dap lua', 'truc thang'])
   ) {
-    return { archetype: 'happy_reunion', actionLabel: 'Đoàn tụ / Bình an', hasViolence: false };
+    return {
+      archetype: 'happy_reunion',
+      actionLabel: 'Đoàn tụ / Bình an',
+      hasViolence: false,
+      calloutText: 'AN TOÀN!',
+    };
   }
-  // 4. Mystery Vanished Ending
+  // 10. Mystery Vanished Ending
   if (
     index === total - 1 &&
     hasAny(norm, ['bien mat', 'khong dau vet', 'khong de lai', 'bi an', 'vanished', 'disappeared'])
   ) {
     return { archetype: 'mystery_ending', actionLabel: 'Biến mất bí ẩn', hasViolence: false };
   }
-  // 5. Police Arrival / Arrest / Search
-  if (hasAny(norm, ['canh sat', 'bat giu', 'cong an', 'soi den', 'roi den', 'tim kiem', 'police', 'arrest', 'flashlight'])) {
+  // 11. Heroic Rescue / Helicopter (Police arrival already checked higher above!)
+  if (hasAny(norm, ['giai cuu', 'cuu ho', 'truc thang', 'cuu song', 'tim thay', 'rescue', 'saved', 'helicopter'])) {
     return {
-      archetype: 'police_arrival',
-      actionLabel: hasAny(norm, ['bat giu', 'arrest']) ? 'Cảnh sát bắt giữ' : 'Cảnh sát tìm kiếm',
+      archetype: 'rescue_heroic',
+      actionLabel: 'Trực thăng / Đội cứu hộ',
       hasViolence: false,
+      calloutText: 'ĐÃ TÌM THẤY!',
     };
   }
-  // 6. Heroic Rescue / Helicopter / Firefighter
-  if (hasAny(norm, ['giai cuu', 'cuu ho', 'dap lua', 'truc thang', 'cuu song', 'rescue', 'saved', 'helicopter'])) {
-    return { archetype: 'rescue_heroic', actionLabel: 'Giải cứu / Cứu hộ', hasViolence: false };
-  }
-  // 7. Fire Disaster
+  // 13. Fire Disaster
   if (hasAny(norm, ['dam chay', 'chay lon', 'chay nha', 'chay rung', 'boc chay', 'dot lua', 'khoi lua', 'mac ket', 'fire', 'burn'])) {
-    return { archetype: 'fire_disaster', actionLabel: 'Hỏa hoạn / Đám cháy', hasViolence: false };
+    return {
+      archetype: 'fire_disaster',
+      actionLabel: 'Hỏa hoạn / Mắc kẹt',
+      hasViolence: false,
+      calloutText: 'CHÁY RỒI!',
+    };
   }
-  // 8. Hiding / Intruder at Home
+  // 14. Hiding / Intruder at Home
   if (
-    hasAny(norm, ['tron trong nha', 'khoa cua', 'rinh rap', 'dot nhap', 'pha cua', 'an nap', 'hiding', 'intruder', 'break in']) ||
+    hasAny(norm, ['tron trong nha', 'khoa cua', 'rinh rap', 'dot nhap', 'an nap', 'hiding', 'intruder']) ||
     (bg === 'indoor_house' && antagonist !== null && index > 0)
   ) {
     return { archetype: 'intruder_hiding', actionLabel: 'Rình rập / Trốn trong nhà', hasViolence: false };
   }
-  // 9. Villagers / Crowd confronting or helping
-  if (hasAny(norm, ['dan lang', 'bua', 'giao', 'duoi danh', 'cau cuu', 'sua vang', 'villager', 'spear', 'hammer', 'crowd'])) {
-    return { archetype: 'villagers_group', actionLabel: 'Dân làng ứng cứu', hasViolence: false };
+  // 15. Villagers / Crowd confronting or alerting (strict 'cam giao' so 'giao dịch' never false-matches!)
+  if (hasAny(norm, ['dan lang', 'ca lang', 'cam bua', 'cam giao', 'cay giao', 'bua va giao', 'duoi danh', 'sua vang', 'cau cuu', 'villager', 'spear', 'hammer', 'crowd'])) {
+    return {
+      archetype: 'villagers_group',
+      actionLabel: 'Cả làng / Đám đông ứng cứu',
+      hasViolence: false,
+      calloutText: hasAny(norm, ['cau cuu', 'sua vang']) ? 'CỨU VỚI!' : undefined,
+    };
   }
-  // 10. Chase / Running Away
-  if (hasAny(norm, ['bo chay', 'vung chay', 'chay tron', 'thao chay', 'truy duoi', 'boi chay', 'flee', 'escape', 'chase', 'running'])) {
-    return { archetype: 'chase_escape', actionLabel: 'Truy đuổi / Chạy trốn', hasViolence: false };
-  }
-  // 11. Vehicle Driving / Braking on Road
+  // 17. Vehicle Driving / Braking
   if (hasAny(norm, ['o to', 'xe hoi', 'xe tai', 'lai xe', 'phanh gap', 'chan giua duong', 'car', 'truck', 'driving', 'brake'])) {
-    return { archetype: 'vehicle_drive', actionLabel: 'Di chuyển / Sự cố ô tô', hasViolence: false };
+    return {
+      archetype: 'vehicle_drive',
+      actionLabel: 'Ô tô di chuyển / Phanh gấp',
+      hasViolence: false,
+      calloutText: hasAny(norm, ['phanh gap', 'chan giua']) ? 'KÍT!!' : undefined,
+    };
   }
-  // 12. Violent Attack / Bite / Fight (ONLY when actually in sentence!)
-  if (hasAny(norm, ['tan cong', 'lao ra', 'lao toi', 'can ', 'ha ham', 'nhuom do', 'giet', 'xong vao', 'danh nhau', 'attack', 'ambush', 'bite', 'strike'])) {
+  // 18. Violent Attack / Bite
+  if (hasAny(norm, ['tan cong', 'lao ra', 'lao toi', 'can ', 'ha ham', 'nhuom do', 'giet', 'danh nhau', 'attack', 'ambush', 'bite'])) {
     const severe = hasAny(norm, ['tan cong', 'can ', 'nhuom do', 'giet', 'du doi', 'kinh hoang', 'attack', 'bite', 'blood', 'kill']);
-    return { archetype: 'conflict_attack', actionLabel: 'Tấn công / Xung đột', hasViolence: severe };
+    return {
+      archetype: 'conflict_attack',
+      actionLabel: 'Tấn công bất ngờ!',
+      hasViolence: severe,
+      calloutText: 'GRÀO!!',
+    };
   }
-  // 13. Dialogue / Meeting / Asking
+  // 19. Dialogue / Playing / Meeting
   if (hasAny(norm, ['hoi chuyen', 'noi chuyen', 'tranh cai', 'gap go', 'vui dua', 'choi cung', 'talk', 'ask', 'play', 'meet'])) {
-    return { archetype: 'meeting_dialogue', actionLabel: 'Gặp gỡ / Tương tác', hasViolence: false };
+    return { archetype: 'meeting_dialogue', actionLabel: 'Tương tác / Vui đùa', hasViolence: false };
   }
-  // 14. Discovery / Hearing Strange Noise / Suspense
-  if (hasAny(norm, ['nghe tieng', 'giat minh', 'nghi ngo', 'bat ngo', 'bong ', 'nhin quanh', 'phat hien', 'troi len', 'heard', 'suddenly', 'spotted'])) {
-    return { archetype: 'discovery_suspense', actionLabel: 'Phát hiện / Nghi ngờ', hasViolence: false };
+  // 20. Discovery / Hearing Noise / Spotting Ghost/Beast
+  if (hasAny(norm, ['nghe tieng', 'giat minh', 'nghi ngo', 'bat ngo', 'bong ', 'nhin thay', 'nhin quanh', 'phat hien', 'troi len', 'heard', 'suddenly', 'spotted'])) {
+    return { archetype: 'discovery_suspense', actionLabel: 'Phát hiện bất thường', hasViolence: false };
   }
-  // 15. Water / Boat Activity
+  // 21. Water / Boat
   if (bg === 'ocean_boat' || (bg === 'riverbank' && hasAny(norm, ['giat', 'thuyen', 'cau ca', 'wash', 'boat', 'fish']))) {
-    return { archetype: 'water_boat', actionLabel: 'Sinh hoạt trên sông / biển', hasViolence: false };
+    return { archetype: 'water_boat', actionLabel: 'Bên sông / Trên biển', hasViolence: false };
   }
-  // 16. Daily Routine / Walking
-  if (hasAny(norm, ['song mot minh', 'lam viec', 'giat', 'dao dat', 'home', 'living', 'work'])) {
-    return { archetype: 'working_daily', actionLabel: 'Đời thường / Bối cảnh mở đầu', hasViolence: false };
+  // 22. Daily Routine
+  if (hasAny(norm, ['song mot minh', 'yen tinh', 'lam viec', 'giat', 'home', 'living', 'work'])) {
+    return { archetype: 'working_daily', actionLabel: 'Bối cảnh yên bình', hasViolence: false };
   }
-  return { archetype: 'walking_journey', actionLabel: 'Di chuyển / Diễn biến', hasViolence: false };
+  return { archetype: 'walking_journey', actionLabel: 'Di chuyển / Khởi đầu', hasViolence: false };
 }
 
 function pickCameraForArchetype(
@@ -542,31 +702,47 @@ function pickCameraForArchetype(
       { preset: 'wide', focusX: 0.5, focusY: 0.66, shake: 0 },
     ],
     discovery_suspense: [
-      { preset: 'push_in', focusX: 0.55, focusY: 0.58, shake: 0 },
+      { preset: 'push_in', focusX: 0.54, focusY: 0.58, shake: 0 },
       { preset: 'dutch_tilt', focusX: 0.48, focusY: 0.58, shake: 0.08 },
-      { preset: 'close_up', focusX: 0.55, focusY: 0.56, shake: 0 },
+      { preset: 'close_up', focusX: 0.54, focusY: 0.56, shake: 0 },
     ],
     intruder_hiding: [
       { preset: 'dutch_tilt', focusX: 0.42, focusY: 0.52, shake: 0.14 },
       { preset: 'push_in', focusX: 0.38, focusY: 0.5, shake: 0.12 },
     ],
+    door_break_in: [
+      { preset: 'impact_shake', focusX: 0.58, focusY: 0.58, shake: 0.85 },
+      { preset: 'close_up', focusX: 0.6, focusY: 0.58, shake: 0.65 },
+    ],
+    robbery_threat: [
+      { preset: 'dutch_tilt', focusX: 0.5, focusY: 0.64, shake: 0.2 },
+      { preset: 'close_up', focusX: 0.5, focusY: 0.64, shake: 0.15 },
+    ],
+    call_for_help: [
+      { preset: 'close_up', focusX: 0.52, focusY: 0.64, shake: 0.1 },
+      { preset: 'push_in', focusX: 0.52, focusY: 0.64, shake: 0.1 },
+    ],
     conflict_attack: [
-      { preset: 'impact_shake', focusX: 0.52, focusY: 0.6, shake: 0.8 },
+      { preset: 'impact_shake', focusX: 0.52, focusY: 0.6, shake: 0.85 },
       { preset: 'close_up', focusX: 0.52, focusY: 0.6, shake: 0.55 },
       { preset: 'dutch_tilt', focusX: 0.5, focusY: 0.6, shake: 0.65 },
     ],
     villagers_group: [
-      { preset: 'wide', focusX: 0.5, focusY: 0.65, shake: 0.25 },
-      { preset: 'pull_out', focusX: 0.5, focusY: 0.65, shake: 0.2 },
+      { preset: 'wide', focusX: 0.5, focusY: 0.66, shake: 0.2 },
+      { preset: 'pull_out', focusX: 0.5, focusY: 0.66, shake: 0.2 },
     ],
     chase_escape: [
-      { preset: 'pan_right', focusX: 0.54, focusY: 0.68, shake: 0.25 },
-      { preset: 'pan_left', focusX: 0.46, focusY: 0.68, shake: 0.25 },
-      { preset: 'dutch_tilt', focusX: 0.5, focusY: 0.68, shake: 0.28 },
+      { preset: 'pan_right', focusX: 0.54, focusY: 0.68, shake: 0.28 },
+      { preset: 'pan_left', focusX: 0.46, focusY: 0.68, shake: 0.28 },
+      { preset: 'dutch_tilt', focusX: 0.5, focusY: 0.68, shake: 0.3 },
     ],
     vehicle_drive: [
       { preset: 'pan_right', focusX: 0.52, focusY: 0.72, shake: 0.18 },
-      { preset: 'push_in', focusX: 0.64, focusY: 0.72, shake: 0.2 },
+      { preset: 'push_in', focusX: 0.64, focusY: 0.72, shake: 0.22 },
+    ],
+    explosion_crash: [
+      { preset: 'impact_shake', focusX: 0.5, focusY: 0.6, shake: 0.95 },
+      { preset: 'pull_out', focusX: 0.5, focusY: 0.6, shake: 0.7 },
     ],
     water_boat: [
       { preset: 'wide', focusX: 0.5, focusY: 0.58, shake: 0.05 },
@@ -576,18 +752,26 @@ function pickCameraForArchetype(
       { preset: 'push_in', focusX: 0.5, focusY: 0.64, shake: 0.3 },
       { preset: 'dutch_tilt', focusX: 0.5, focusY: 0.64, shake: 0.28 },
     ],
+    fire_extinguish: [
+      { preset: 'wide', focusX: 0.5, focusY: 0.66, shake: 0.2 },
+      { preset: 'pan_right', focusX: 0.52, focusY: 0.66, shake: 0.2 },
+    ],
     rescue_heroic: [
-      { preset: 'pull_out', focusX: 0.5, focusY: 0.58, shake: 0.12 },
+      { preset: 'pull_out', focusX: 0.5, focusY: 0.56, shake: 0.12 },
       { preset: 'wide', focusX: 0.5, focusY: 0.58, shake: 0.1 },
     ],
+    hospital_recovery: [
+      { preset: 'push_in', focusX: 0.5, focusY: 0.58, shake: 0 },
+      { preset: 'wide', focusX: 0.5, focusY: 0.58, shake: 0 },
+    ],
     police_arrival: [
-      { preset: 'pan_right', focusX: 0.5, focusY: 0.66, shake: 0.12 },
-      { preset: 'push_in', focusX: 0.5, focusY: 0.66, shake: 0.1 },
-      { preset: 'pull_out', focusX: 0.5, focusY: 0.64, shake: 0.1 },
+      { preset: 'pan_right', focusX: 0.5, focusY: 0.68, shake: 0.16 },
+      { preset: 'pull_out', focusX: 0.5, focusY: 0.66, shake: 0.12 },
+      { preset: 'push_in', focusX: 0.5, focusY: 0.66, shake: 0.12 },
     ],
     shootout_climax: [
       { preset: 'pull_out', focusX: 0.46, focusY: 0.62, shake: 0.45 },
-      { preset: 'impact_shake', focusX: 0.48, focusY: 0.62, shake: 0.5 },
+      { preset: 'impact_shake', focusX: 0.48, focusY: 0.62, shake: 0.55 },
     ],
     funeral_memorial: [
       { preset: 'wide', focusX: 0.52, focusY: 0.58, shake: 0.18 },
@@ -618,14 +802,17 @@ function getGroundY(bg: BackgroundPreset): number {
       return 0.62;
     case 'mountain_bridge':
       return 0.685;
+    case 'hospital_room':
+    case 'office_bank':
     case 'indoor_house':
-      return 0.76;
-    case 'village_square':
-      return 0.72;
     case 'night_road':
-      return 0.76;
     case 'city_alley':
       return 0.76;
+    case 'school_campus':
+    case 'snow_mountain':
+      return 0.74;
+    case 'village_square':
+      return 0.72;
     default:
       return 0.73;
   }
@@ -635,20 +822,28 @@ function getActorPoses(type: ActorType): { walk: ActorPose; attack: ActorPose; f
   if (type === 'elephant') {
     return { walk: 'elephant_walk', attack: 'elephant_rear', fall: 'elephant_fall' };
   }
-  if (type === 'woman' || type === 'man' || type === 'child' || type === 'police' || type === 'thief') {
+  if (
+    type === 'woman' ||
+    type === 'man' ||
+    type === 'child' ||
+    type === 'police' ||
+    type === 'thief' ||
+    type === 'crowd'
+  ) {
     return { walk: 'walk', attack: 'run', fall: 'fallen' };
   }
   return { walk: 'animal_walk', attack: 'animal_attack', fall: 'animal_fall' };
 }
 
 /**
- * PHASE 1: Reads the ENTIRE script first and produces a structured, human-reviewable ScriptPlan
- * strictly matching the user's story (ZERO hallucinated animals, ZERO forced gunfights).
+ * PHASE 1: Reads the ENTIRE script first, splits complex multi-action sentences into fast dynamic cuts,
+ * and produces a detailed ScriptPlan matching EVERY prop, vehicle, crowd, and beat in the script!
  */
 export async function analyzeFullScript(opts: StoryGeneratorOptions): Promise<ScriptPlan> {
   const rawText = opts.storyText.trim() || SAMPLE_STORIES[0].text;
   const fullNorm = stripAccents(rawText);
-  const sentences = splitScriptIntoBeats(rawText);
+  const fastPacing = opts.fastPacing !== false;
+  const cuts = splitScriptIntoDynamicCuts(rawText, fastPacing);
 
   const country = detectCountryStrict(fullNorm);
   const cast = detectGlobalCast(fullNorm);
@@ -658,30 +853,32 @@ export async function analyzeFullScript(opts: StoryGeneratorOptions): Promise<Sc
   let currentBg: BackgroundPreset | null = null;
   let prevCam: CameraShotPreset | null = null;
 
-  const beats: ScriptBeatPlan[] = sentences.map((sentence, idx) => {
-    const norm = stripAccents(sentence);
+  const beats: ScriptBeatPlan[] = cuts.map((clause, idx) => {
+    const norm = stripAccents(clause);
     let bg = detectBackgroundForBeat(norm, currentBg, cast.antagonist);
     const weather = detectWeatherForBeat(norm);
-    const { archetype, actionLabel, hasViolence } = classifyBeatStrictly(
+    const { archetype, actionLabel, hasViolence, calloutText } = classifyBeatStrictly(
       norm,
       idx,
-      sentences.length,
+      cuts.length,
       bg,
       cast.antagonist
     );
 
-    // Keep physical plausibility: helicopters, outdoor police sweeps, cars, and outdoor shootouts never happen inside a tiny cabin!
+    // Outdoor realism guard
     if (
-      bg === 'indoor_house' &&
+      (bg === 'indoor_house' || bg === 'office_bank' || bg === 'hospital_room') &&
       (archetype === 'shootout_climax' ||
         archetype === 'vehicle_drive' ||
         archetype === 'chase_escape' ||
-        hasAny(norm, ['truc thang', 'sang hom sau', 'ra con hem', 'ra ngoai', 'khap lang', 'khap khu rung', 'helicopter', 'outside']))
+        hasAny(norm, ['truc thang', 'ra con hem', 'ra ngoai', 'khap lang', 'ca lang', 'xe canh sat', 'helicopter', 'outside']))
     ) {
       bg = hasAny(norm, ['hem', 'pho', 'city', 'alley'])
         ? 'city_alley'
         : hasAny(norm, ['lang', 'village'])
         ? 'village_square'
+        : hasAny(norm, ['tuyet', 'snow'])
+        ? 'snow_mountain'
         : cast.antagonist === 'shark'
         ? 'ocean_boat'
         : 'jungle_village';
@@ -691,13 +888,13 @@ export async function analyzeFullScript(opts: StoryGeneratorOptions): Promise<Sc
     const cam = pickCameraForArchetype(archetype, prevCam, idx);
     prevCam = cam.preset;
 
-    // Determine exact actors present in THIS sentence (strictly from cast & sentence!)
+    // Collect exact cast & script-driven props for THIS shot
     const actorsInBeat: ActorType[] = [];
-    const beatProtag: ActorType = hasAny(norm, ['cau be', 'em be', 'be ', 'child', 'boy'])
+    const beatProtag: ActorType = hasAny(norm, ['cau be', 'em be', 'be ', 'hoc sinh', 'child', 'boy'])
       ? 'child'
       : hasAny(norm, ['phu nu', 'co ', 'nguoi me', 'woman', 'girl'])
       ? 'woman'
-      : hasAny(norm, ['tai xe', 'dan ong', 'anh ', 'man', 'driver'])
+      : hasAny(norm, ['tai xe', 'dan ong', 'anh ', 'nhan vien', 'man', 'driver'])
       ? 'man'
       : cast.protagonist;
 
@@ -709,41 +906,51 @@ export async function analyzeFullScript(opts: StoryGeneratorOptions): Promise<Sc
       cast.antagonist &&
       (archetype === 'conflict_attack' ||
         archetype === 'intruder_hiding' ||
+        archetype === 'door_break_in' ||
+        archetype === 'robbery_threat' ||
         archetype === 'chase_escape' ||
         archetype === 'shootout_climax' ||
         archetype === 'discovery_suspense' ||
         archetype === 'funeral_memorial' ||
         archetype === 'mystery_ending' ||
-        hasAny(norm, ['trom', 'ke la', 'ho', 'voi', 'gau', 'ca sau', 'ca map', 'soi', 'tran', 'no ', 'bat giu']))
+        hasAny(norm, ['trom', 'cuop', 'ke la', 'bong ma', 'ho', 'voi', 'gau', 'ca sau', 'ca map', 'soi', 'tran', 'bat giu']))
     ) {
       actorsInBeat.push(cast.antagonist);
     }
     if (archetype === 'police_arrival' || hasAny(norm, ['canh sat', 'kiem lam', 'police', 'officer'])) {
       actorsInBeat.push('police');
     }
+    if (hasAny(norm, ['xe canh sat', 'hu coi', 'police car'])) actorsInBeat.push('police_car');
+    if (hasAny(norm, ['xe cuu thuong', 'ambulance'])) actorsInBeat.push('ambulance');
     if (hasAny(norm, ['truc thang', 'helicopter'])) actorsInBeat.push('helicopter');
-    if (hasAny(norm, ['o to', 'xe hoi', 'xe ', 'car'])) actorsInBeat.push('car');
-    if (archetype === 'fire_disaster' || hasAny(norm, ['dam chay', 'chay ', 'dot lua', 'dap lua', 'fire'])) {
+    if (hasAny(norm, ['o to', 'xe hoi', 'car']) && !actorsInBeat.includes('police_car')) actorsInBeat.push('car');
+    if (hasAny(norm, ['ca lang', 'dan lang', 'moi nguoi', 'dam dong', 'crowd', 'villager'])) actorsInBeat.push('crowd');
+    if (archetype === 'fire_disaster' || archetype === 'fire_extinguish' || archetype === 'explosion_crash' || hasAny(norm, ['dam chay', 'chay lon', 'chay nha', 'chay rung', 'boc chay', 'dot lua', 'dap lua', 'ngon lua', 'fire'])) {
       actorsInBeat.push('fire');
     }
+    if (archetype === 'fire_extinguish') actorsInBeat.push('water_hose');
+    if (archetype === 'door_break_in') actorsInBeat.push('door_break');
+    if (archetype === 'call_for_help') actorsInBeat.push('phone_call');
+    if (archetype === 'explosion_crash') actorsInBeat.push('explosion');
+    if (hasAny(norm, ['tui tien', 'tien ', 'money', 'loot'])) actorsInBeat.push('money_bag');
 
     const uniqueActors = Array.from(new Set(actorsInBeat));
     const castLabels = uniqueActors.map((a) => ACTOR_VI_LABELS[a] || a);
 
-    // Pacing tailored to sentence length and action
+    // Punchy viral pacing: 3.4s - 5.8s per shot (longer only for funeral/shootout)
     const baseDur =
       archetype === 'funeral_memorial'
-        ? 10.5
-        : archetype === 'shootout_climax' || archetype === 'villagers_group'
-        ? 8.0
-        : archetype === 'conflict_attack'
+        ? 9.0
+        : archetype === 'shootout_climax'
         ? 7.0
-        : Math.max(4.8, Math.min(7.5, 3.8 + sentence.split(/\s+/).length * 0.14));
+        : fastPacing
+        ? Math.max(3.4, Math.min(5.4, 2.7 + clause.split(/\s+/).length * 0.13))
+        : Math.max(4.8, Math.min(7.2, 3.6 + clause.split(/\s+/).length * 0.14));
 
     return {
       id: `beat-${idx + 1}`,
       index: idx + 1,
-      text: sentence,
+      text: clause,
       actionLabel,
       archetype,
       background: bg,
@@ -756,10 +963,11 @@ export async function analyzeFullScript(opts: StoryGeneratorOptions): Promise<Sc
       actorsInBeat: uniqueActors,
       castLabels,
       hasViolence,
+      calloutText,
     };
   });
 
-  const introDur = (opts.includeHook ? 2.8 : 0) + 2.2 + (country ? 2.3 : 0);
+  const introDur = (opts.includeHook ? 2.6 : 0) + 2.0 + (country ? 2.2 : 0);
   const totalDuration = Number(
     (introDur + beats.reduce((s, b) => s + b.duration, 0)).toFixed(1)
   );
@@ -779,20 +987,20 @@ export async function analyzeFullScript(opts: StoryGeneratorOptions): Promise<Sc
     warnings: [],
   };
 
-  // Optional Gemini AI Deep Full-Script Analyzer when API key is provided
+  // Optional Gemini AI Full-Script Director
   const apiKey = opts.geminiApiKey?.trim();
   if (!apiKey) return localPlan;
 
   try {
-    const prompt = `You are a master 9:16 silhouette storyboard director. Read the ENTIRE script below carefully before planning scenes.
-STRICT RULE: Follow the user's script 100% faithfully. NEVER invent animals, guns, or blood if not in the script! Only keep the visual style (2D vector backgrounds + black silhouettes).
-Output a JSON ScriptPlan matching the exact TypeScript structure of the reference plan below.
-Allowed background: "riverbank"|"cliff_graveyard"|"jungle_village"|"night_road"|"village_square"|"deep_forest"|"ocean_boat"|"mountain_bridge"|"city_alley"|"indoor_house".
-Allowed cameraPreset: "wide"|"push_in"|"pull_out"|"pan_right"|"pan_left"|"close_up"|"dutch_tilt"|"impact_shake" (NEVER repeat consecutively!).
-Allowed weather: "none"|"rain"|"storm"|"fog"|"fire_glow"|"blood_vignette".
-Allowed archetype: "walking_journey"|"working_daily"|"meeting_dialogue"|"discovery_suspense"|"intruder_hiding"|"conflict_attack"|"villagers_group"|"chase_escape"|"vehicle_drive"|"water_boat"|"fire_disaster"|"rescue_heroic"|"police_arrival"|"shootout_climax"|"funeral_memorial"|"happy_reunion"|"mystery_ending".
-Allowed actor types: "woman"|"man"|"child"|"police"|"thief"|"dog"|"elephant"|"tiger"|"bear"|"crocodile"|"snake"|"shark"|"wolf"|"car"|"helicopter"|"boat"|"fire".
-Set country to null if no specific country is in the script.
+    const prompt = `You are a master 9:16 silhouette storyboard director. Read the ENTIRE script below carefully BEFORE planning shots.
+Split compound sentences into fast, exciting 3.5-5.5s shots so the video is NEVER monotonous. Follow the script 100% faithfully — NEVER invent animals, guns, or blood if not in the script.
+Return a valid JSON ScriptPlan matching the reference schema.
+Allowed background: "riverbank"|"cliff_graveyard"|"jungle_village"|"night_road"|"village_square"|"deep_forest"|"ocean_boat"|"mountain_bridge"|"city_alley"|"indoor_house"|"hospital_room"|"school_campus"|"snow_mountain"|"office_bank".
+Allowed cameraPreset: "wide"|"push_in"|"pull_out"|"pan_right"|"pan_left"|"close_up"|"dutch_tilt"|"impact_shake" (NEVER repeat consecutively).
+Allowed weather: "none"|"rain"|"storm"|"snow"|"fog"|"fire_glow"|"blood_vignette".
+Allowed archetype: "walking_journey"|"working_daily"|"meeting_dialogue"|"discovery_suspense"|"intruder_hiding"|"door_break_in"|"robbery_threat"|"call_for_help"|"conflict_attack"|"villagers_group"|"chase_escape"|"vehicle_drive"|"explosion_crash"|"water_boat"|"fire_disaster"|"fire_extinguish"|"rescue_heroic"|"hospital_recovery"|"police_arrival"|"shootout_climax"|"funeral_memorial"|"happy_reunion"|"mystery_ending".
+Allowed actorsInBeat: "woman"|"man"|"child"|"police"|"thief"|"crowd"|"ghost_shadow"|"dog"|"elephant"|"tiger"|"bear"|"crocodile"|"snake"|"shark"|"wolf"|"car"|"police_car"|"ambulance"|"helicopter"|"boat"|"fire"|"water_hose"|"door_break"|"phone_call"|"explosion"|"money_bag".
+Set country to null if no specific country is in the script. Include short punchy calloutText (e.g. "RẦM!!", "113!", "CỨU VỚI!") only on dramatic beats.
 
 FULL SCRIPT:
 """
@@ -809,7 +1017,7 @@ ${JSON.stringify(localPlan)}`;
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.25 },
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.3 },
         }),
       }
     );
@@ -825,10 +1033,10 @@ ${JSON.stringify(localPlan)}`;
     parsed.warnings = [];
     parsed.totalDuration = Number(
       (
-        (opts.includeHook ? 2.8 : 0) +
-        2.2 +
-        (parsed.country ? 2.3 : 0) +
-        parsed.beats.reduce((s, b) => s + (b.duration || 5), 0)
+        (opts.includeHook ? 2.6 : 0) +
+        2.0 +
+        (parsed.country ? 2.2 : 0) +
+        parsed.beats.reduce((s, b) => s + (b.duration || 4.5), 0)
       ).toFixed(1)
     );
     return parsed;
@@ -836,14 +1044,14 @@ ${JSON.stringify(localPlan)}`;
     return {
       ...localPlan,
       warnings: [
-        `Không gọi được Gemini API (${err instanceof Error ? err.message : 'lỗi'}), đã dùng bộ phân tích toàn kịch bản nội bộ.`,
+        `Không gọi được Gemini API (${err instanceof Error ? err.message : 'lỗi'}), đã dùng bộ đạo diễn toàn kịch bản nội bộ.`,
       ],
     };
   }
 }
 
 /**
- * PHASE 2: Converts the reviewed/approved ScriptPlan into the final 9:16 Silhouette Documentary video ProjectData!
+ * PHASE 2: Builds rich, 3-phase micro-choreographed 9:16 scenes strictly from the reviewed ScriptPlan!
  */
 export function buildProjectFromPlan(
   plan: ScriptPlan,
@@ -856,7 +1064,7 @@ export function buildProjectFromPlan(
       id: 'plan-hook',
       name: '1. Hook Mở Đầu',
       kind: 'hook',
-      duration: 2.8,
+      duration: 2.6,
       hook: {
         mediaType: 'demo_clip',
         heroSubject: plan.heroSubject,
@@ -871,7 +1079,7 @@ export function buildProjectFromPlan(
     id: 'plan-title',
     name: `${scenes.length + 1}. Tiêu Đề & Loading`,
     kind: 'title',
-    duration: 2.2,
+    duration: 2.0,
     title: {
       title: plan.title,
       loadingText: 'Loading...',
@@ -882,13 +1090,12 @@ export function buildProjectFromPlan(
     },
   });
 
-  // ONLY include Map scene if the script actually mentioned a country/location!
   if (plan.country) {
     scenes.push({
       id: 'plan-map',
       name: `${scenes.length + 1}. Bản Đồ — ${plan.country.name}`,
       kind: 'map',
-      duration: 2.3,
+      duration: 2.2,
       map: {
         countryName: plan.country.name,
         mapPreset: plan.country.preset,
@@ -951,6 +1158,7 @@ function buildSceneForBeat(
     beat.actorsInBeat.find(
       (a) =>
         a === 'thief' ||
+        a === 'ghost_shadow' ||
         a === 'elephant' ||
         a === 'tiger' ||
         a === 'bear' ||
@@ -961,10 +1169,12 @@ function buildSceneForBeat(
     ) || null;
 
   const hasHeli = beat.actorsInBeat.includes('helicopter');
-  const hasCar = beat.actorsInBeat.includes('car');
-  const hasFire = beat.actorsInBeat.includes('fire') || beat.archetype === 'fire_disaster';
+  const hasPoliceCar = beat.actorsInBeat.includes('police_car');
+  const hasAmbulance = beat.actorsInBeat.includes('ambulance');
+  const hasCrowd = beat.actorsInBeat.includes('crowd');
+  const hasMoney = beat.actorsInBeat.includes('money_bag');
   const antagPoses = antag ? getActorPoses(antag) : null;
-  const antagScale = antag === 'thief' ? 0.96 : antag === 'elephant' ? 1.05 : 1.08;
+  const antagScale = antag === 'thief' || antag === 'ghost_shadow' ? 0.96 : antag === 'elephant' ? 1.05 : 1.08;
 
   if (beat.background === 'riverbank' || beat.background === 'ocean_boat') {
     actors.push({
@@ -989,75 +1199,66 @@ function buildSceneForBeat(
     });
   }
 
+  // Optional dramatic text callout burst synced to action peak!
+  const addCallout = (text: string | undefined, startFrac = 0.25, cx = 0.5, cy = 0.34) => {
+    if (!text) return;
+    actors.push({
+      id: `${idp}-call`,
+      name: `Callout: ${text}`,
+      type: 'text_callout',
+      pose: 'idle',
+      calloutText: text,
+      startTime: dur * startFrac,
+      endTime: Math.min(dur, dur * startFrac + 2.4),
+      startX: cx,
+      startY: cy,
+      endX: cx,
+      endY: cy - 0.03,
+      startScale: 0.9,
+      endScale: 1.02,
+      startRotation: -4,
+      endRotation: 2,
+      flipX: false,
+      easing: 'easeOut',
+      opacity: 1,
+      zIndex: 15,
+    });
+  };
+
   switch (beat.archetype) {
-    case 'walking_journey':
-    case 'working_daily':
-    case 'water_boat': {
-      actors.push({
-        id: `${idp}-p`,
-        name: ACTOR_VI_LABELS[protag] || 'Nhân vật chính',
-        type: protag,
-        pose:
-          beat.archetype === 'working_daily'
-            ? protag === 'woman' && beat.background === 'riverbank'
-              ? 'kneel'
-              : 'idle'
-            : beat.background === 'ocean_boat'
-            ? 'idle'
-            : 'walk',
-        carryBasket: protag === 'woman' && beat.background === 'riverbank',
-        startTime: 0,
-        endTime: dur,
-        startX: beat.archetype === 'walking_journey' ? 0.85 : 0.54,
-        startY: gy,
-        endX: beat.archetype === 'walking_journey' ? 0.36 : 0.50,
-        endY: gy,
-        startScale: 0.9,
-        endScale: 0.9,
-        startRotation: 0,
-        endRotation: 0,
-        flipX: beat.archetype === 'walking_journey' && protag !== 'woman',
-        easing: 'easeOut',
-        opacity: 1,
-        zIndex: 5,
-      });
-      if (comp) {
-        actors.push({
-          id: `${idp}-c`,
-          name: ACTOR_VI_LABELS[comp] || 'Bạn đồng hành',
-          type: comp,
-          pose: comp === 'dog' ? 'animal_walk' : 'walk',
-          startTime: 0.2,
-          endTime: dur,
-          startX: 0.32,
-          startY: gy + 0.01,
-          endX: 0.44,
-          endY: gy + 0.01,
-          startScale: 0.9,
-          endScale: 0.9,
+    case 'door_break_in': {
+      // 3-Phase Mini-Movie: 0-30% victim scared inside -> 30% door explodes + RẦM!! -> 35-100% intruder charges in!
+      actors.push(
+        {
+          id: `${idp}-v1`,
+          name: 'Nạn nhân giật mình',
+          type: protag,
+          pose: 'mourn',
+          startTime: 0,
+          endTime: dur * 0.35,
+          startX: 0.42,
+          startY: gy,
+          endX: 0.40,
+          endY: gy,
+          startScale: 0.92,
+          endScale: 0.92,
           startRotation: 0,
           endRotation: 0,
           flipX: false,
-          easing: 'easeInOut',
+          easing: 'linear',
           opacity: 1,
           zIndex: 6,
-        });
-      }
-      break;
-    }
-
-    case 'meeting_dialogue': {
-      actors.push(
+        },
         {
-          id: `${idp}-p1`,
-          name: ACTOR_VI_LABELS[protag] || 'Nhân vật 1',
+          id: `${idp}-v2`,
+          name: 'Nạn nhân giơ tay lùi lại',
           type: protag,
-          pose: 'idle',
-          startTime: 0,
+          pose: 'hands_up',
+          startTime: dur * 0.35,
           endTime: dur,
-          startX: 0.34,
+          startX: 0.40,
           startY: gy,
-          endX: 0.36,
+          endX: 0.16,
           endY: gy,
           startScale: 0.92,
           endScale: 0.92,
@@ -1069,15 +1270,103 @@ function buildSceneForBeat(
           zIndex: 6,
         },
         {
-          id: `${idp}-p2`,
-          name: ACTOR_VI_LABELS[comp || antag || 'man'] || 'Nhân vật 2',
-          type: comp || antag || 'man',
-          pose: comp === 'dog' ? 'animal_walk' : 'idle',
+          id: `${idp}-door`,
+          name: 'Cánh cửa bị đạp tung!',
+          type: 'door_break',
+          pose: 'idle',
+          startTime: dur * 0.25,
+          endTime: dur,
+          startX: 0.78,
+          startY: gy - 0.14,
+          endX: 0.76,
+          endY: gy - 0.14,
+          startScale: 1.1,
+          endScale: 1.2,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        },
+        {
+          id: `${idp}-dust`,
+          name: 'Bụi vỡ cửa',
+          type: 'dust_cloud',
+          pose: 'idle',
+          startTime: dur * 0.25,
+          endTime: dur * 0.75,
+          startX: 0.78,
+          startY: gy,
+          endX: 0.65,
+          endY: gy,
+          startScale: 1.1,
+          endScale: 1.4,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 0.85,
+          zIndex: 9,
+        },
+        {
+          id: `${idp}-in`,
+          name: `${ACTOR_VI_LABELS[antag || 'thief']} xông vào`,
+          type: antag || 'thief',
+          pose: 'knife_threat',
+          startTime: dur * 0.3,
+          endTime: dur,
+          startX: 0.95,
+          startY: gy,
+          endX: 0.56,
+          endY: gy,
+          startScale: 0.98,
+          endScale: 1.02,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 9,
+        }
+      );
+      addCallout(beat.calloutText || 'RẦM!!', 0.25, 0.72, 0.36);
+      break;
+    }
+
+    case 'robbery_threat': {
+      // Thief bursts in with knife -> Victim raises hands -> Grabs money bag!
+      actors.push(
+        {
+          id: `${idp}-th`,
+          name: 'Tên cướp rút dao',
+          type: antag || 'thief',
+          pose: 'knife_threat',
           startTime: 0,
           endTime: dur,
-          startX: 0.66,
+          startX: 0.16,
           startY: gy,
-          endX: 0.62,
+          endX: 0.38,
+          endY: gy,
+          startScale: 0.98,
+          endScale: 1.0,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        },
+        {
+          id: `${idp}-emp`,
+          name: 'Nhân viên giơ tay đầu hàng',
+          type: protag,
+          pose: 'hands_up',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.70,
+          startY: gy,
+          endX: 0.76,
           endY: gy,
           startScale: 0.92,
           endScale: 0.92,
@@ -1086,21 +1375,659 @@ function buildSceneForBeat(
           flipX: true,
           easing: 'easeOut',
           opacity: 1,
+          zIndex: 7,
+        },
+        {
+          id: `${idp}-shk`,
+          name: 'Hoảng sợ',
+          type: 'shock_lines',
+          pose: 'idle',
+          startTime: 0.4,
+          endTime: dur,
+          startX: 0.73,
+          startY: gy - 0.18,
+          endX: 0.76,
+          endY: gy - 0.18,
+          startScale: 0.85,
+          endScale: 0.85,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 11,
+        }
+      );
+      if (hasMoney || hasAny(norm, ['tien', 'ngan hang', 'cuop'])) {
+        actors.push({
+          id: `${idp}-bag`,
+          name: 'Túi tiền',
+          type: 'money_bag',
+          pose: 'idle',
+          startTime: dur * 0.3,
+          endTime: dur,
+          startX: 0.58,
+          startY: gy - 0.08,
+          endX: 0.44,
+          endY: gy - 0.06,
+          startScale: 0.85,
+          endScale: 0.95,
+          startRotation: 0,
+          endRotation: -12,
+          flipX: false,
+          easing: 'easeInOut',
+          opacity: 1,
+          zIndex: 9,
+        });
+      }
+      addCallout(beat.calloutText || 'ĐỨNG IM!', 0.2, 0.42, 0.42);
+      break;
+    }
+
+    case 'call_for_help': {
+      actors.push(
+        {
+          id: `${idp}-caller`,
+          name: 'Người gọi điện 113',
+          type: protag,
+          pose: 'phone_hold',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.46,
+          startY: gy,
+          endX: 0.48,
+          endY: gy,
+          startScale: 0.96,
+          endScale: 0.96,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 7,
+        },
+        {
+          id: `${idp}-ring`,
+          name: 'Tín hiệu gọi 113',
+          type: 'phone_call',
+          pose: 'idle',
+          calloutText: hasAny(norm, ['911']) ? '911!' : '113!',
+          startTime: 0.3,
+          endTime: dur,
+          startX: 0.58,
+          startY: gy - 0.21,
+          endX: 0.58,
+          endY: gy - 0.23,
+          startScale: 0.95,
+          endScale: 1.05,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 12,
+        }
+      );
+      break;
+    }
+
+    case 'explosion_crash': {
+      actors.push(
+        {
+          id: `${idp}-exp`,
+          name: 'Vụ nổ chói lòa!',
+          type: 'explosion',
+          pose: 'idle',
+          startTime: 0.2,
+          endTime: dur * 0.72,
+          startX: 0.52,
+          startY: gy - 0.08,
+          endX: 0.52,
+          endY: gy - 0.1,
+          startScale: 0.85,
+          endScale: 1.55,
+          startRotation: 0,
+          endRotation: 12,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 10,
+        },
+        {
+          id: `${idp}-fire`,
+          name: 'Ngọn lửa bùng phát',
+          type: 'fire',
+          pose: 'idle',
+          startTime: dur * 0.35,
+          endTime: dur,
+          startX: 0.52,
+          startY: gy + 0.01,
+          endX: 0.52,
+          endY: gy + 0.01,
+          startScale: 1.1,
+          endScale: 1.7,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        },
+        {
+          id: `${idp}-crk`,
+          name: 'Rạn nứt mặt đất',
+          type: 'ground_crack',
+          pose: 'idle',
+          startTime: 0.35,
+          endTime: dur,
+          startX: 0.52,
+          startY: gy + 0.02,
+          endX: 0.52,
+          endY: gy + 0.02,
+          startScale: 1.0,
+          endScale: 1.15,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 0.9,
+          zIndex: 5,
+        }
+      );
+      addCallout(beat.calloutText || 'BÙM!!', 0.15, 0.5, 0.34);
+      break;
+    }
+
+    case 'fire_extinguish': {
+      // Rescuers spray white pressurized water jet into shrinking flames + crowd watching + child rescued!
+      actors.push(
+        {
+          id: `${idp}-fire`,
+          name: 'Đám cháy đang được dập',
+          type: 'fire',
+          pose: 'idle',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.72,
+          startY: gy + 0.01,
+          endX: 0.72,
+          endY: gy + 0.01,
+          startScale: 1.6,
+          endScale: 0.35,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 0.95,
+          zIndex: 7,
+        },
+        {
+          id: `${idp}-hose`,
+          name: 'Vòi phun nước áp lực',
+          type: 'water_hose',
+          pose: 'idle',
+          startTime: 0.2,
+          endTime: dur,
+          startX: 0.30,
+          startY: gy - 0.11,
+          endX: 0.32,
+          endY: gy - 0.11,
+          startScale: 1.05,
+          endScale: 1.05,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 9,
+        },
+        {
+          id: `${idp}-res`,
+          name: 'Lính cứu hỏa / Cứu hộ',
+          type: 'police',
+          pose: 'rifle_aim',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.18,
+          startY: gy + 0.01,
+          endX: 0.24,
+          endY: gy + 0.01,
+          startScale: 0.96,
+          endScale: 0.96,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        }
+      );
+      if (hasCrowd) {
+        actors.push({
+          id: `${idp}-cr`,
+          name: 'Dân làng hỗ trợ',
+          type: 'crowd',
+          pose: 'walk',
+          startTime: 0.3,
+          endTime: dur,
+          startX: 0.05,
+          startY: gy + 0.06,
+          endX: 0.26,
+          endY: gy + 0.06,
+          startScale: 0.78,
+          endScale: 0.78,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 0.9,
+          zIndex: 6,
+        });
+      }
+      addCallout(beat.calloutText || 'DẬP LỬA!', 0.2, 0.5, 0.36);
+      break;
+    }
+
+    case 'hospital_recovery': {
+      if (hasAmbulance && beat.background !== 'hospital_room') {
+        actors.push({
+          id: `${idp}-amb`,
+          name: 'Xe cứu thương hú còi',
+          type: 'ambulance',
+          pose: 'idle',
+          startTime: 0,
+          endTime: dur,
+          startX: -0.22,
+          startY: gy + 0.02,
+          endX: 0.52,
+          endY: gy + 0.02,
+          startScale: 0.9,
+          endScale: 0.9,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        });
+      } else {
+        // Inside hospital room with animated ECG monitor!
+        actors.push(
+          {
+            id: `${idp}-pat`,
+            name: 'Bệnh nhân hồi phục',
+            type: protag,
+            pose: 'idle',
+            startTime: 0,
+            endTime: dur,
+            startX: 0.36,
+            startY: gy,
+            endX: 0.38,
+            endY: gy,
+            startScale: 0.92,
+            endScale: 0.92,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 7,
+          },
+          {
+            id: `${idp}-doc`,
+            name: 'Bác sĩ / Người thân',
+            type: 'woman',
+            pose: 'walk',
+            startTime: 0.2,
+            endTime: dur,
+            startX: 0.85,
+            startY: gy,
+            endX: 0.58,
+            endY: gy,
+            startScale: 0.92,
+            endScale: 0.92,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 7,
+          },
+          {
+            id: `${idp}-h`,
+            name: 'Hồi phục an toàn',
+            type: 'heart_icon',
+            pose: 'idle',
+            startTime: dur * 0.45,
+            endTime: dur,
+            startX: 0.48,
+            startY: gy - 0.2,
+            endX: 0.48,
+            endY: gy - 0.24,
+            startScale: 0.8,
+            endScale: 1.0,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 11,
+          }
+        );
+      }
+      addCallout(beat.calloutText, 0.25, 0.5, 0.32);
+      break;
+    }
+
+    case 'police_arrival': {
+      const isArrest = hasAny(norm, ['bat giu', 'bi bat', 'bao vay', 'arrest']);
+      // Phase A: Flashing Police Car speeds in with dust!
+      if (hasPoliceCar || beat.background === 'city_alley' || beat.background === 'night_road') {
+        actors.push(
+          {
+            id: `${idp}-pcar`,
+            name: 'Xe cảnh sát hú còi',
+            type: 'police_car',
+            pose: 'idle',
+            startTime: 0,
+            endTime: dur,
+            startX: -0.25,
+            startY: gy + 0.03,
+            endX: 0.22,
+            endY: gy + 0.03,
+            startScale: 0.82,
+            endScale: 0.82,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 5,
+          },
+          {
+            id: `${idp}-dust`,
+            name: 'Bụi phanh gấp',
+            type: 'dust_cloud',
+            pose: 'idle',
+            startTime: 0.2,
+            endTime: dur * 0.55,
+            startX: 0.14,
+            startY: gy + 0.04,
+            endX: 0.02,
+            endY: gy + 0.04,
+            startScale: 0.9,
+            endScale: 1.2,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 0.8,
+            zIndex: 6,
+          }
+        );
+      }
+      // Phase B: Officers step in with flashlight beams & surround suspect
+      actors.push(
+        {
+          id: `${idp}-pol1`,
+          name: 'Cảnh sát 1',
+          type: 'police',
+          pose: 'flashlight',
+          startTime: 0.3,
+          endTime: dur,
+          startX: 0.12,
+          startY: gy + 0.02,
+          endX: 0.34,
+          endY: gy + 0.02,
+          startScale: 0.95,
+          endScale: 0.95,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        },
+        {
+          id: `${idp}-pol2`,
+          name: 'Cảnh sát 2',
+          type: 'police',
+          pose: isArrest ? 'rifle_aim' : 'flashlight',
+          startTime: 0.5,
+          endTime: dur,
+          startX: 0.96,
+          startY: gy + 0.02,
+          endX: 0.78,
+          endY: gy + 0.02,
+          startScale: 0.95,
+          endScale: 0.95,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        }
+      );
+      if (isArrest && antag) {
+        actors.push({
+          id: `${idp}-arr`,
+          name: `${ACTOR_VI_LABELS[antag]} đầu hàng bị bắt`,
+          type: antag,
+          pose: 'hands_up',
+          startTime: 0.2,
+          endTime: dur,
+          startX: 0.56,
+          startY: gy + 0.02,
+          endX: 0.56,
+          endY: gy + 0.02,
+          startScale: 0.94,
+          endScale: 0.94,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 7,
+        });
+      }
+      addCallout(beat.calloutText, 0.35, 0.54, 0.38);
+      break;
+    }
+
+    case 'chase_escape': {
+      // Dynamic chase with dust puffs & optional loot bag!
+      const runner: ActorType = hasAny(norm, ['ten cuop om tui tien chay', 'ke trom chay', 'thief flee'])
+        ? antag || 'thief'
+        : protag;
+      const chaser: ActorType | null = runner === antag ? 'police' : antag;
+
+      actors.push(
+        {
+          id: `${idp}-run`,
+          name: `${ACTOR_VI_LABELS[runner]} chạy tốc độ`,
+          type: runner,
+          pose: 'run',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.28,
+          startY: gy,
+          endX: 0.98,
+          endY: gy,
+          startScale: 0.92,
+          endScale: 0.92,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 8,
+        },
+        {
+          id: `${idp}-dust`,
+          name: 'Bụi chạy nhanh',
+          type: 'dust_cloud',
+          pose: 'idle',
+          startTime: 0.1,
+          endTime: dur,
+          startX: 0.22,
+          startY: gy + 0.01,
+          endX: 0.90,
+          endY: gy + 0.01,
+          startScale: 0.85,
+          endScale: 0.95,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 0.75,
           zIndex: 6,
         },
         {
-          id: `${idp}-bub`,
-          name: 'Hội thoại / Tương tác',
-          type: comp === 'dog' ? 'heart_icon' : 'speech_bubble',
+          id: `${idp}-shk`,
+          name: 'Hoảng loạn',
+          type: 'shock_lines',
           pose: 'idle',
-          startTime: 0.6,
+          startTime: 0.15,
+          endTime: dur * 0.85,
+          startX: 0.30,
+          startY: gy - 0.17,
+          endX: 0.86,
+          endY: gy - 0.17,
+          startScale: 0.75,
+          endScale: 0.75,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 11,
+        }
+      );
+      if (hasMoney) {
+        actors.push({
+          id: `${idp}-bag`,
+          name: 'Túi tiền bị cướp',
+          type: 'money_bag',
+          pose: 'idle',
+          startTime: 0,
           endTime: dur,
-          startX: 0.50,
-          startY: gy - 0.19,
-          endX: 0.50,
-          endY: gy - 0.21,
-          startScale: 0.85,
+          startX: 0.34,
+          startY: gy - 0.07,
+          endX: 1.04,
+          endY: gy - 0.07,
+          startScale: 0.72,
+          endScale: 0.72,
+          startRotation: 12,
+          endRotation: 18,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 9,
+        });
+      }
+      if (chaser) {
+        const cPoses = getActorPoses(chaser);
+        actors.push({
+          id: `${idp}-ch`,
+          name: `${ACTOR_VI_LABELS[chaser]} truy đuổi`,
+          type: chaser,
+          pose: chaser === 'police' || chaser === 'thief' ? 'run' : cPoses.walk,
+          startTime: 0.2,
+          endTime: dur,
+          startX: -0.14,
+          startY: gy + 0.01,
+          endX: 0.68,
+          endY: gy + 0.01,
+          startScale: chaser === 'police' ? 0.94 : antagScale,
+          endScale: chaser === 'police' ? 0.94 : antagScale,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeIn',
+          opacity: 1,
+          zIndex: 8,
+        });
+      }
+      addCallout(beat.calloutText, 0.2, 0.55, 0.38);
+      break;
+    }
+
+    case 'fire_disaster': {
+      actors.push(
+        {
+          id: `${idp}-f1`,
+          name: 'Đám cháy lớn',
+          type: 'fire',
+          pose: 'idle',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.44,
+          startY: gy + 0.02,
+          endX: 0.44,
+          endY: gy + 0.02,
+          startScale: 1.35,
+          endScale: 1.8,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        },
+        {
+          id: `${idp}-f2`,
+          name: 'Lửa lan rộng',
+          type: 'fire',
+          pose: 'idle',
+          startTime: 0.5,
+          endTime: dur,
+          startX: 0.68,
+          startY: gy + 0.01,
+          endX: 0.68,
+          endY: gy + 0.01,
+          startScale: 0.9,
+          endScale: 1.45,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 0.95,
+          zIndex: 7,
+        },
+        {
+          id: `${idp}-vic`,
+          name: `${ACTOR_VI_LABELS[protag]} mắc kẹt`,
+          type: protag,
+          pose: 'hands_up',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.56,
+          startY: gy,
+          endX: 0.56,
+          endY: gy,
+          startScale: 0.9,
           endScale: 0.9,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 6,
+        },
+        {
+          id: `${idp}-w`,
+          name: 'Báo động (!)',
+          type: 'warning_mark',
+          pose: 'idle',
+          startTime: 0.2,
+          endTime: dur,
+          startX: 0.56,
+          startY: gy - 0.19,
+          endX: 0.56,
+          endY: gy - 0.19,
+          startScale: 0.85,
+          endScale: 0.95,
           startRotation: 0,
           endRotation: 0,
           flipX: false,
@@ -1109,6 +2036,146 @@ function buildSceneForBeat(
           zIndex: 11,
         }
       );
+      addCallout(beat.calloutText || 'CHÁY RỒI!', 0.2, 0.5, 0.34);
+      break;
+    }
+
+    case 'villagers_group': {
+      const isFleeing = hasAny(norm, ['bo chay', 'chay tron', 'thao chay', 'duoi', 'flee']);
+      const useWeapons = hasAny(norm, ['bua', 'giao', 'duoi danh', 'spear', 'hammer']);
+      if (antag && antagPoses) {
+        actors.push({
+          id: `${idp}-ant`,
+          name: ACTOR_VI_LABELS[antag] || 'Đối tượng',
+          type: antag,
+          pose: antagPoses.attack,
+          startTime: 0,
+          endTime: dur,
+          startX: 0.46,
+          startY: gy,
+          endX: 0.52,
+          endY: gy + 0.02,
+          startScale: antagScale,
+          endScale: antagScale,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: isFleeing,
+          easing: 'easeInOut',
+          opacity: 1,
+          zIndex: 7,
+        });
+      }
+      if (comp) {
+        actors.push(
+          {
+            id: `${idp}-comp`,
+            name: `${ACTOR_VI_LABELS[comp]} chạy gọi cứu`,
+            type: comp,
+            pose: comp === 'dog' ? 'animal_attack' : 'run',
+            startTime: 0,
+            endTime: dur,
+            startX: 0.18,
+            startY: gy + 0.02,
+            endX: 0.54,
+            endY: gy + 0.02,
+            startScale: 0.96,
+            endScale: 0.96,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 9,
+          },
+          {
+            id: `${idp}-bark`,
+            name: 'Tiếng sủa vang',
+            type: 'roar_waves',
+            pose: 'idle',
+            startTime: 0.3,
+            endTime: dur,
+            startX: 0.46,
+            startY: gy - 0.05,
+            endX: 0.62,
+            endY: gy - 0.05,
+            startScale: 0.72,
+            endScale: 0.85,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 0.9,
+            zIndex: 11,
+          }
+        );
+      }
+      if (useWeapons) {
+        actors.push(
+          {
+            id: `${idp}-v1`,
+            name: 'Dân làng cầm búa',
+            type: 'man',
+            pose: 'hammer_attack',
+            startTime: 0.15,
+            endTime: isFleeing ? dur * 0.55 : dur,
+            startX: 0.04,
+            startY: gy + 0.06,
+            endX: 0.24,
+            endY: gy + 0.06,
+            startScale: 0.94,
+            endScale: 0.94,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 9,
+          },
+          {
+            id: `${idp}-v2`,
+            name: 'Dân làng cầm giáo',
+            type: 'man',
+            pose: 'spear_attack',
+            startTime: 0.35,
+            endTime: isFleeing ? dur * 0.6 : dur,
+            startX: 0.96,
+            startY: gy + 0.06,
+            endX: 0.74,
+            endY: gy + 0.06,
+            startScale: 0.94,
+            endScale: 0.94,
+            startRotation: 0,
+            endRotation: 0,
+            flipX: false,
+            easing: 'easeOut',
+            opacity: 1,
+            zIndex: 9,
+          }
+        );
+      } else {
+        // Rich Crowd of 3-4 villagers running in!
+        actors.push({
+          id: `${idp}-cr`,
+          name: 'Cả làng đổ ra ứng cứu',
+          type: 'crowd',
+          pose: 'run',
+          startTime: 0.2,
+          endTime: dur,
+          startX: 0.92,
+          startY: gy + 0.04,
+          endX: 0.62,
+          endY: gy + 0.04,
+          startScale: 0.88,
+          endScale: 0.92,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 8,
+        });
+      }
+      addCallout(beat.calloutText, 0.25, 0.52, 0.36);
       break;
     }
 
@@ -1121,12 +2188,12 @@ function buildSceneForBeat(
           pose: 'idle',
           startTime: 0,
           endTime: dur,
-          startX: 0.60,
+          startX: 0.62,
           startY: gy,
           endX: 0.58,
           endY: gy,
-          startScale: 0.9,
-          endScale: 0.9,
+          startScale: 0.92,
+          endScale: 0.92,
           startRotation: 0,
           endRotation: 0,
           flipX: false,
@@ -1139,14 +2206,14 @@ function buildSceneForBeat(
           name: 'Dấu chấm hỏi (?)',
           type: 'question_mark',
           pose: 'idle',
-          startTime: 0.7,
+          startTime: 0.5,
           endTime: dur,
           startX: 0.60,
           startY: gy - 0.17,
           endX: 0.60,
           endY: gy - 0.17,
           startScale: 0.88,
-          endScale: 0.88,
+          endScale: 0.92,
           startRotation: 0,
           endRotation: 0,
           flipX: false,
@@ -1161,19 +2228,19 @@ function buildSceneForBeat(
           name: ACTOR_VI_LABELS[antag] || 'Mối nguy',
           type: antag,
           pose: antagPoses.walk,
-          startTime: 1.4,
+          startTime: 0.9,
           endTime: dur,
-          startX: -0.18,
+          startX: -0.15,
           startY: beat.background === 'indoor_house' ? 0.46 : gy + 0.01,
-          endX: beat.background === 'indoor_house' ? 0.34 : 0.26,
+          endX: beat.background === 'indoor_house' ? 0.36 : 0.28,
           endY: beat.background === 'indoor_house' ? 0.46 : gy + 0.01,
           startScale: beat.background === 'indoor_house' ? 0.65 : antagScale,
-          endScale: beat.background === 'indoor_house' ? 0.72 : antagScale,
+          endScale: beat.background === 'indoor_house' ? 0.74 : antagScale,
           startRotation: 0,
           endRotation: 0,
           flipX: false,
           easing: 'easeOut',
-          opacity: beat.background === 'indoor_house' ? 0.8 : 1,
+          opacity: beat.background === 'indoor_house' ? 0.82 : 1,
           zIndex: beat.background === 'indoor_house' ? 4 : 7,
         });
       }
@@ -1184,14 +2251,14 @@ function buildSceneForBeat(
       actors.push(
         {
           id: `${idp}-hide`,
-          name: `${ACTOR_VI_LABELS[protag] || 'Nạn nhân'} trốn trong nhà`,
+          name: `${ACTOR_VI_LABELS[protag]} trốn trong nhà`,
           type: protag,
           pose: 'mourn',
           startTime: 0,
           endTime: dur,
-          startX: 0.65,
+          startX: 0.66,
           startY: gy,
-          endX: 0.67,
+          endX: 0.68,
           endY: gy,
           startScale: 0.92,
           endScale: 0.92,
@@ -1207,11 +2274,11 @@ function buildSceneForBeat(
           name: 'Hoảng sợ',
           type: 'shock_lines',
           pose: 'idle',
-          startTime: 0.9,
+          startTime: 0.6,
           endTime: dur,
-          startX: 0.65,
+          startX: 0.66,
           startY: gy - 0.18,
-          endX: 0.65,
+          endX: 0.66,
           endY: gy - 0.18,
           startScale: 0.85,
           endScale: 0.85,
@@ -1226,10 +2293,10 @@ function buildSceneForBeat(
       if (antag && antagPoses) {
         actors.push({
           id: `${idp}-out`,
-          name: `${ACTOR_VI_LABELS[antag] || 'Kẻ lạ'} bên ngoài`,
+          name: `${ACTOR_VI_LABELS[antag]} rình ngoài cửa sổ`,
           type: antag,
           pose: antag === 'thief' ? 'walk' : antagPoses.attack,
-          startTime: 0.5,
+          startTime: 0.4,
           endTime: dur,
           startX: 0.18,
           startY: beat.background === 'indoor_house' ? 0.47 : gy,
@@ -1241,116 +2308,8 @@ function buildSceneForBeat(
           endRotation: 0,
           flipX: false,
           easing: 'easeOut',
-          opacity: beat.background === 'indoor_house' ? 0.85 : 1,
+          opacity: beat.background === 'indoor_house' ? 0.86 : 1,
           zIndex: 4,
-        });
-      }
-      break;
-    }
-
-    case 'fire_disaster': {
-      actors.push(
-        {
-          id: `${idp}-fire1`,
-          name: 'Đám cháy lớn',
-          type: 'fire',
-          pose: 'idle',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.46,
-          startY: gy + 0.02,
-          endX: 0.46,
-          endY: gy + 0.02,
-          startScale: 1.35,
-          endScale: 1.75,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 8,
-        },
-        {
-          id: `${idp}-fire2`,
-          name: 'Ngọn lửa lan rộng',
-          type: 'fire',
-          pose: 'idle',
-          startTime: 0.8,
-          endTime: dur,
-          startX: 0.68,
-          startY: gy + 0.01,
-          endX: 0.68,
-          endY: gy + 0.01,
-          startScale: 0.9,
-          endScale: 1.35,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: true,
-          easing: 'easeOut',
-          opacity: 0.95,
-          zIndex: 7,
-        },
-        {
-          id: `${idp}-victim`,
-          name: `${ACTOR_VI_LABELS[protag] || 'Người mắc kẹt'}`,
-          type: protag,
-          pose: 'mourn',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.56,
-          startY: gy,
-          endX: 0.56,
-          endY: gy,
-          startScale: 0.9,
-          endScale: 0.9,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'linear',
-          opacity: 1,
-          zIndex: 6,
-        },
-        {
-          id: `${idp}-warn`,
-          name: 'Báo động (!)',
-          type: 'warning_mark',
-          pose: 'idle',
-          startTime: 0.3,
-          endTime: dur,
-          startX: 0.56,
-          startY: gy - 0.18,
-          endX: 0.56,
-          endY: gy - 0.18,
-          startScale: 0.85,
-          endScale: 0.95,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 11,
-        }
-      );
-      if (comp) {
-        actors.push({
-          id: `${idp}-dog`,
-          name: `${ACTOR_VI_LABELS[comp]} gọi cứu`,
-          type: comp,
-          pose: comp === 'dog' ? 'animal_attack' : 'run',
-          startTime: 0.5,
-          endTime: dur,
-          startX: 0.28,
-          startY: gy + 0.02,
-          endX: 0.14,
-          endY: gy + 0.02,
-          startScale: 0.95,
-          endScale: 0.95,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: true,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 9,
         });
       }
       break;
@@ -1363,7 +2322,7 @@ function buildSceneForBeat(
           name: 'Nạn nhân bị tấn công',
           type: protag,
           pose: 'fallen',
-          startTime: 0.4,
+          startTime: 0.3,
           endTime: dur,
           startX: 0.58,
           startY: gy + 0.02,
@@ -1384,7 +2343,7 @@ function buildSceneForBeat(
           type: 'warning_mark',
           pose: 'idle',
           startTime: 0.1,
-          endTime: 2.2,
+          endTime: 2.0,
           startX: 0.62,
           startY: gy - 0.18,
           endX: 0.62,
@@ -1408,12 +2367,12 @@ function buildSceneForBeat(
             pose: antagPoses.attack,
             startTime: 0,
             endTime: dur,
-            startX: 0.25,
+            startX: 0.24,
             startY: gy + 0.01,
             endX: 0.42,
             endY: gy + 0.01,
-            startScale: antagScale * 1.08,
-            endScale: antagScale * 1.12,
+            startScale: antagScale * 1.1,
+            endScale: antagScale * 1.15,
             startRotation: 0,
             endRotation: 0,
             flipX: false,
@@ -1423,11 +2382,11 @@ function buildSceneForBeat(
           },
           {
             id: `${idp}-roar`,
-            name: 'Sóng âm kịch tính',
+            name: 'Tiếng gầm',
             type: 'roar_waves',
             pose: 'idle',
-            startTime: 0.2,
-            endTime: 3.2,
+            startTime: 0.15,
+            endTime: dur * 0.7,
             startX: 0.5,
             startY: gy - 0.1,
             endX: 0.54,
@@ -1443,7 +2402,6 @@ function buildSceneForBeat(
           }
         );
       }
-      // ONLY add blood & censor mosaic when the sentence ACTUALLY describes violent attack/injury!
       if (beat.hasViolence && opts.includeCensor) {
         actors.push(
           {
@@ -1451,7 +2409,7 @@ function buildSceneForBeat(
             name: 'Vũng máu',
             type: 'blood_pool',
             pose: 'idle',
-            startTime: 1.0,
+            startTime: 0.8,
             endTime: dur,
             startX: 0.60,
             startY: gy + 0.04,
@@ -1471,7 +2429,7 @@ function buildSceneForBeat(
             name: 'Censor Mosaic Box',
             type: 'censor_mosaic',
             pose: 'idle',
-            startTime: 0.8,
+            startTime: 0.65,
             endTime: dur,
             startX: 0.60,
             startY: gy - 0.01,
@@ -1491,279 +2449,7 @@ function buildSceneForBeat(
           }
         );
       }
-      break;
-    }
-
-    case 'villagers_group': {
-      const isFleeing = hasAny(norm, ['bo chay', 'chay tron', 'thao chay', 'duoi', 'flee']);
-      if (antag && antagPoses) {
-        actors.push({
-          id: `${idp}-ant`,
-          name: ACTOR_VI_LABELS[antag] || 'Đối tượng',
-          type: antag,
-          pose: antagPoses.attack,
-          startTime: 0,
-          endTime: dur,
-          startX: 0.46,
-          startY: gy,
-          endX: 0.50,
-          endY: gy + 0.02,
-          startScale: antagScale,
-          endScale: antagScale,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: isFleeing,
-          easing: 'easeInOut',
-          opacity: 1,
-          zIndex: 7,
-        });
-      }
-      if (comp) {
-        actors.push({
-          id: `${idp}-comp`,
-          name: `${ACTOR_VI_LABELS[comp]} gọi cứu`,
-          type: comp,
-          pose: comp === 'dog' ? 'animal_attack' : 'run',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.20,
-          startY: gy + 0.02,
-          endX: 0.52,
-          endY: gy + 0.02,
-          startScale: 0.95,
-          endScale: 0.95,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 9,
-        });
-      }
-      const useWeapons = hasAny(norm, ['bua', 'giao', 'duoi danh', 'spear', 'hammer']);
-      actors.push(
-        {
-          id: `${idp}-v1`,
-          name: 'Dân làng 1',
-          type: 'man',
-          pose: useWeapons ? 'hammer_attack' : 'run',
-          startTime: 0.2,
-          endTime: isFleeing ? dur * 0.55 : dur,
-          startX: 0.04,
-          startY: gy + 0.06,
-          endX: 0.26,
-          endY: gy + 0.06,
-          startScale: 0.92,
-          endScale: 0.92,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 8,
-        },
-        {
-          id: `${idp}-v2`,
-          name: 'Dân làng 2',
-          type: 'man',
-          pose: useWeapons ? 'spear_attack' : 'run',
-          startTime: 0.5,
-          endTime: isFleeing ? dur * 0.6 : dur,
-          startX: 0.96,
-          startY: gy + 0.06,
-          endX: 0.72,
-          endY: gy + 0.06,
-          startScale: 0.92,
-          endScale: 0.92,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: !useWeapons,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 8,
-        }
-      );
-      if (isFleeing) {
-        actors.push(
-          {
-            id: `${idp}-v1f`,
-            name: 'Dân làng chạy trái',
-            type: 'man',
-            pose: 'run',
-            startTime: dur * 0.55,
-            endTime: dur,
-            startX: 0.26,
-            startY: gy + 0.06,
-            endX: -0.18,
-            endY: gy + 0.06,
-            startScale: 0.92,
-            endScale: 0.92,
-            startRotation: 0,
-            endRotation: 0,
-            flipX: true,
-            easing: 'easeIn',
-            opacity: 1,
-            zIndex: 9,
-          },
-          {
-            id: `${idp}-v2f`,
-            name: 'Dân làng chạy phải',
-            type: 'man',
-            pose: 'run',
-            startTime: dur * 0.6,
-            endTime: dur,
-            startX: 0.72,
-            startY: gy + 0.06,
-            endX: 1.18,
-            endY: gy + 0.06,
-            startScale: 0.92,
-            endScale: 0.92,
-            startRotation: 0,
-            endRotation: 0,
-            flipX: false,
-            easing: 'easeIn',
-            opacity: 1,
-            zIndex: 9,
-          }
-        );
-      }
-      break;
-    }
-
-    case 'chase_escape': {
-      actors.push(
-        {
-          id: `${idp}-run`,
-          name: `${ACTOR_VI_LABELS[protag]} bỏ chạy`,
-          type: protag,
-          pose: 'run',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.30,
-          startY: gy,
-          endX: 0.98,
-          endY: gy,
-          startScale: 0.9,
-          endScale: 0.9,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'linear',
-          opacity: 1,
-          zIndex: 7,
-        },
-        {
-          id: `${idp}-shk`,
-          name: 'Hoảng loạn',
-          type: 'shock_lines',
-          pose: 'idle',
-          startTime: 0.2,
-          endTime: dur * 0.85,
-          startX: 0.32,
-          startY: gy - 0.16,
-          endX: 0.86,
-          endY: gy - 0.16,
-          startScale: 0.75,
-          endScale: 0.75,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'linear',
-          opacity: 1,
-          zIndex: 11,
-        }
-      );
-      if (antag && antagPoses) {
-        actors.push({
-          id: `${idp}-ch`,
-          name: `${ACTOR_VI_LABELS[antag]} truy đuổi`,
-          type: antag,
-          pose: antag === 'thief' ? 'run' : antagPoses.walk,
-          startTime: 0.2,
-          endTime: dur,
-          startX: -0.15,
-          startY: gy + 0.01,
-          endX: 0.66,
-          endY: gy + 0.01,
-          startScale: antagScale,
-          endScale: antagScale,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeIn',
-          opacity: 1,
-          zIndex: 8,
-        });
-      }
-      break;
-    }
-
-    case 'vehicle_drive': {
-      const stops = hasAny(norm, ['phanh gap', 'dung lai', 'chan giua', 'brake', 'stop']) || antag !== null;
-      actors.push({
-        id: `${idp}-car`,
-        name: 'Ô tô',
-        type: 'car',
-        pose: 'idle',
-        startTime: 0,
-        endTime: dur,
-        startX: -0.22,
-        startY: gy + 0.01,
-        endX: stops ? 0.34 : 1.15,
-        endY: gy + 0.01,
-        startScale: 0.86,
-        endScale: 0.86,
-        startRotation: 0,
-        endRotation: 0,
-        flipX: false,
-        easing: stops ? 'easeOut' : 'linear',
-        opacity: 1,
-        zIndex: 6,
-      });
-      if (antag && antagPoses && stops) {
-        actors.push(
-          {
-            id: `${idp}-blk`,
-            name: `${ACTOR_VI_LABELS[antag]} chặn đường`,
-            type: antag,
-            pose: antag === 'thief' ? 'idle' : antagPoses.attack,
-            startTime: 1.0,
-            endTime: dur,
-            startX: 1.08,
-            startY: gy,
-            endX: 0.76,
-            endY: gy,
-            startScale: antagScale,
-            endScale: antagScale,
-            startRotation: 0,
-            endRotation: 0,
-            flipX: true,
-            easing: 'easeOut',
-            opacity: 1,
-            zIndex: 7,
-          },
-          {
-            id: `${idp}-w`,
-            name: 'Cảnh báo (!)',
-            type: 'warning_mark',
-            pose: 'idle',
-            startTime: 1.8,
-            endTime: dur,
-            startX: 0.36,
-            startY: gy - 0.16,
-            endX: 0.36,
-            endY: gy - 0.16,
-            startScale: 0.85,
-            endScale: 0.85,
-            startRotation: 0,
-            endRotation: 0,
-            flipX: false,
-            easing: 'easeOut',
-            opacity: 1,
-            zIndex: 11,
-          }
-        );
-      }
+      addCallout(beat.calloutText, 0.18, 0.45, 0.36);
       break;
     }
 
@@ -1780,8 +2466,8 @@ function buildSceneForBeat(
           startY: 0.24,
           endX: 0.56,
           endY: 0.22,
-          startScale: 0.95,
-          endScale: 1.0,
+          startScale: 0.96,
+          endScale: 1.04,
           startRotation: 0,
           endRotation: 0,
           flipX: false,
@@ -1790,39 +2476,17 @@ function buildSceneForBeat(
           zIndex: 10,
         });
       }
-      if (hasFire) {
-        actors.push({
-          id: `${idp}-fire`,
-          name: 'Đám cháy được dập tắt',
-          type: 'fire',
-          pose: 'idle',
-          startTime: 0,
-          endTime: dur * 0.7,
-          startX: 0.72,
-          startY: gy + 0.01,
-          endX: 0.72,
-          endY: gy + 0.01,
-          startScale: 1.35,
-          endScale: 0.3,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 0.9,
-          zIndex: 4,
-        });
-      }
       actors.push(
         {
           id: `${idp}-res`,
           name: 'Đội cứu hộ',
           type: 'police',
-          pose: 'walk',
+          pose: 'flashlight',
           startTime: 0,
           endTime: dur,
-          startX: 0.12,
+          startX: 0.14,
           startY: gy + 0.02,
-          endX: 0.42,
+          endX: 0.40,
           endY: gy + 0.02,
           startScale: 0.95,
           endScale: 0.95,
@@ -1835,14 +2499,14 @@ function buildSceneForBeat(
         },
         {
           id: `${idp}-sav`,
-          name: `${ACTOR_VI_LABELS[protag]} được cứu`,
+          name: `${ACTOR_VI_LABELS[protag]} được tìm thấy`,
           type: protag,
-          pose: 'walk',
-          startTime: 0.4,
+          pose: 'hands_up',
+          startTime: 0.2,
           endTime: dur,
-          startX: 0.62,
+          startX: 0.64,
           startY: gy + 0.02,
-          endX: 0.50,
+          endX: 0.54,
           endY: gy + 0.02,
           startScale: 0.9,
           endScale: 0.9,
@@ -1854,119 +2518,7 @@ function buildSceneForBeat(
           zIndex: 7,
         }
       );
-      if (comp) {
-        actors.push({
-          id: `${idp}-c`,
-          name: ACTOR_VI_LABELS[comp] || 'Bạn đồng hành',
-          type: comp,
-          pose: comp === 'dog' ? 'animal_walk' : 'walk',
-          startTime: 0.2,
-          endTime: dur,
-          startX: 0.25,
-          startY: gy + 0.03,
-          endX: 0.38,
-          endY: gy + 0.03,
-          startScale: 0.92,
-          endScale: 0.92,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 8,
-        });
-      }
-      break;
-    }
-
-    case 'police_arrival': {
-      const isArrest = hasAny(norm, ['bat giu', 'bi bat', 'bao vay', 'arrest']);
-      actors.push(
-        {
-          id: `${idp}-pol1`,
-          name: 'Cảnh sát 1',
-          type: 'police',
-          pose: 'flashlight',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.06,
-          startY: gy + 0.02,
-          endX: 0.26,
-          endY: gy + 0.02,
-          startScale: 0.96,
-          endScale: 0.96,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 8,
-        },
-        {
-          id: `${idp}-pol2`,
-          name: 'Cảnh sát 2',
-          type: 'police',
-          pose: isArrest ? 'walk' : 'flashlight',
-          startTime: 0.3,
-          endTime: dur,
-          startX: 0.94,
-          startY: gy + 0.02,
-          endX: 0.74,
-          endY: gy + 0.02,
-          startScale: 0.96,
-          endScale: 0.96,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: true,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 8,
-        }
-      );
-      if (isArrest && antag) {
-        actors.push({
-          id: `${idp}-arr`,
-          name: `${ACTOR_VI_LABELS[antag]} bị bắt`,
-          type: antag,
-          pose: 'kneel',
-          startTime: 0.2,
-          endTime: dur,
-          startX: 0.50,
-          startY: gy + 0.02,
-          endX: 0.50,
-          endY: gy + 0.02,
-          startScale: 0.92,
-          endScale: 0.92,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'linear',
-          opacity: 1,
-          zIndex: 7,
-        });
-      }
-      if (hasAny(norm, ['binh an', 'tro ve', 'an toan', 'safe'])) {
-        actors.push({
-          id: `${idp}-heart`,
-          name: 'Bình an',
-          type: 'heart_icon',
-          pose: 'idle',
-          startTime: dur * 0.45,
-          endTime: dur,
-          startX: 0.5,
-          startY: gy - 0.22,
-          endX: 0.5,
-          endY: gy - 0.24,
-          startScale: 0.85,
-          endScale: 0.95,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 12,
-        });
-      }
+      addCallout(beat.calloutText, 0.35, 0.55, 0.38);
       break;
     }
 
@@ -2064,7 +2616,7 @@ function buildSceneForBeat(
           name: 'Thợ săn / Cảnh sát trái',
           type: shooterType,
           pose: 'rifle_aim',
-          startTime: 0.6,
+          startTime: 0.4,
           endTime: dur,
           startX: -0.05,
           startY: 0.78,
@@ -2084,7 +2636,7 @@ function buildSceneForBeat(
           name: 'Thợ săn / Cảnh sát phải',
           type: shooterType,
           pose: 'rifle_aim',
-          startTime: 0.6,
+          startTime: 0.4,
           endTime: dur,
           startX: 1.05,
           startY: 0.78,
@@ -2104,7 +2656,7 @@ function buildSceneForBeat(
           name: 'Chớp nòng súng 1',
           type: 'muzzle_flash',
           pose: 'idle',
-          startTime: 1.5,
+          startTime: 1.2,
           endTime: dur * 0.75,
           startX: 0.29,
           startY: 0.68,
@@ -2124,7 +2676,7 @@ function buildSceneForBeat(
           name: 'Chớp nòng súng 2',
           type: 'muzzle_flash',
           pose: 'idle',
-          startTime: 1.7,
+          startTime: 1.4,
           endTime: dur * 0.78,
           startX: 0.60,
           startY: 0.68,
@@ -2140,6 +2692,142 @@ function buildSceneForBeat(
           zIndex: 11,
         }
       );
+      break;
+    }
+
+    case 'happy_reunion': {
+      actors.push(
+        {
+          id: `${idp}-p`,
+          name: ACTOR_VI_LABELS[protag] || 'Nhân vật chính',
+          type: protag,
+          pose: 'walk',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.26,
+          startY: gy,
+          endX: 0.43,
+          endY: gy,
+          startScale: 0.94,
+          endScale: 0.94,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 7,
+        },
+        {
+          id: `${idp}-other`,
+          name: ACTOR_VI_LABELS[comp || 'woman'] || 'Người thân',
+          type: comp || (protag === 'woman' ? 'man' : 'woman'),
+          pose: comp === 'dog' ? 'animal_walk' : 'walk',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.76,
+          startY: gy,
+          endX: 0.58,
+          endY: gy,
+          startScale: 0.94,
+          endScale: 0.94,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 7,
+        },
+        {
+          id: `${idp}-heart`,
+          name: 'Đoàn tụ hạnh phúc',
+          type: 'heart_icon',
+          pose: 'idle',
+          startTime: 0.8,
+          endTime: dur,
+          startX: 0.50,
+          startY: gy - 0.19,
+          endX: 0.50,
+          endY: gy - 0.23,
+          startScale: 0.85,
+          endScale: 1.12,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 12,
+        }
+      );
+      if (hasCrowd) {
+        actors.push({
+          id: `${idp}-cr`,
+          name: 'Cả làng chúc mừng',
+          type: 'crowd',
+          pose: 'hands_up',
+          startTime: 0.4,
+          endTime: dur,
+          startX: 0.16,
+          startY: gy + 0.06,
+          endX: 0.18,
+          endY: gy + 0.06,
+          startScale: 0.74,
+          endScale: 0.74,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 0.88,
+          zIndex: 5,
+        });
+      }
+      break;
+    }
+
+    case 'vehicle_drive': {
+      const stops = hasAny(norm, ['phanh gap', 'dung lai', 'chan giua', 'brake', 'stop']) || antag !== null;
+      actors.push({
+        id: `${idp}-car`,
+        name: 'Ô tô',
+        type: 'car',
+        pose: 'idle',
+        startTime: 0,
+        endTime: dur,
+        startX: -0.22,
+        startY: gy + 0.01,
+        endX: stops ? 0.34 : 1.15,
+        endY: gy + 0.01,
+        startScale: 0.86,
+        endScale: 0.86,
+        startRotation: 0,
+        endRotation: 0,
+        flipX: false,
+        easing: stops ? 'easeOut' : 'linear',
+        opacity: 1,
+        zIndex: 6,
+      });
+      if (antag && antagPoses && stops) {
+        actors.push({
+          id: `${idp}-blk`,
+          name: `${ACTOR_VI_LABELS[antag]} chặn đường`,
+          type: antag,
+          pose: antag === 'thief' ? 'idle' : antagPoses.attack,
+          startTime: 0.8,
+          endTime: dur,
+          startX: 1.08,
+          startY: gy,
+          endX: 0.76,
+          endY: gy,
+          startScale: antagScale,
+          endScale: antagScale,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 7,
+        });
+      }
+      addCallout(beat.calloutText, 0.35, 0.44, 0.44);
       break;
     }
 
@@ -2207,7 +2895,7 @@ function buildSceneForBeat(
         },
         {
           id: `${idp}-mrn`,
-          name: 'Người thân thương tiếc',
+          name: 'Người thân',
           type: 'man',
           pose: 'mourn',
           startTime: 0,
@@ -2228,26 +2916,6 @@ function buildSceneForBeat(
       );
       if (antag && antagPoses) {
         actors.push(
-          {
-            id: `${idp}-flee`,
-            name: 'Mọi người bỏ chạy',
-            type: 'man',
-            pose: 'run',
-            startTime: dur * 0.24,
-            endTime: dur * 0.55,
-            startX: 0.52,
-            startY: 0.58,
-            endX: 1.18,
-            endY: 0.58,
-            startScale: 0.8,
-            endScale: 0.8,
-            startRotation: 0,
-            endRotation: 0,
-            flipX: false,
-            easing: 'easeIn',
-            opacity: 1,
-            zIndex: 6,
-          },
           {
             id: `${idp}-ret`,
             name: `${ACTOR_VI_LABELS[antag]} quay lại`,
@@ -2313,72 +2981,6 @@ function buildSceneForBeat(
       break;
     }
 
-    case 'happy_reunion': {
-      actors.push(
-        {
-          id: `${idp}-p`,
-          name: ACTOR_VI_LABELS[protag] || 'Nhân vật chính',
-          type: protag,
-          pose: 'walk',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.25,
-          startY: gy,
-          endX: 0.43,
-          endY: gy,
-          startScale: 0.94,
-          endScale: 0.94,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 7,
-        },
-        {
-          id: `${idp}-other`,
-          name: ACTOR_VI_LABELS[comp || 'woman'] || 'Người thân',
-          type: comp || (protag === 'woman' ? 'man' : 'woman'),
-          pose: comp === 'dog' ? 'animal_walk' : 'walk',
-          startTime: 0,
-          endTime: dur,
-          startX: 0.78,
-          startY: gy,
-          endX: 0.58,
-          endY: gy,
-          startScale: 0.94,
-          endScale: 0.94,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: true,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 7,
-        },
-        {
-          id: `${idp}-heart`,
-          name: 'Đoàn tụ hạnh phúc',
-          type: 'heart_icon',
-          pose: 'idle',
-          startTime: 1.0,
-          endTime: dur,
-          startX: 0.50,
-          startY: gy - 0.19,
-          endX: 0.50,
-          endY: gy - 0.23,
-          startScale: 0.85,
-          endScale: 1.1,
-          startRotation: 0,
-          endRotation: 0,
-          flipX: false,
-          easing: 'easeOut',
-          opacity: 1,
-          zIndex: 12,
-        }
-      );
-      break;
-    }
-
     case 'mystery_ending': {
       const target = antag || protag;
       const tPoses = getActorPoses(target);
@@ -2408,7 +3010,7 @@ function buildSceneForBeat(
           name: 'Bí ẩn (?)',
           type: 'question_mark',
           pose: 'idle',
-          startTime: 1.2,
+          startTime: 0.9,
           endTime: dur,
           startX: 0.5,
           startY: 0.42,
@@ -2424,6 +3026,149 @@ function buildSceneForBeat(
           zIndex: 12,
         }
       );
+      break;
+    }
+
+    case 'meeting_dialogue': {
+      actors.push(
+        {
+          id: `${idp}-p1`,
+          name: ACTOR_VI_LABELS[protag] || 'Nhân vật 1',
+          type: protag,
+          pose: 'idle',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.34,
+          startY: gy,
+          endX: 0.38,
+          endY: gy,
+          startScale: 0.92,
+          endScale: 0.92,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 6,
+        },
+        {
+          id: `${idp}-p2`,
+          name: ACTOR_VI_LABELS[comp || antag || 'man'] || 'Nhân vật 2',
+          type: comp || antag || 'man',
+          pose: comp === 'dog' ? 'animal_walk' : 'idle',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.66,
+          startY: gy,
+          endX: 0.60,
+          endY: gy,
+          startScale: 0.92,
+          endScale: 0.92,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 6,
+        },
+        {
+          id: `${idp}-bub`,
+          name: 'Tương tác',
+          type: comp === 'dog' ? 'heart_icon' : 'speech_bubble',
+          pose: 'idle',
+          startTime: 0.5,
+          endTime: dur,
+          startX: 0.50,
+          startY: gy - 0.19,
+          endX: 0.50,
+          endY: gy - 0.21,
+          startScale: 0.85,
+          endScale: 0.92,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeOut',
+          opacity: 1,
+          zIndex: 11,
+        }
+      );
+      break;
+    }
+
+    default: {
+      // walking_journey, working_daily, water_boat
+      actors.push({
+        id: `${idp}-p`,
+        name: ACTOR_VI_LABELS[protag] || 'Nhân vật chính',
+        type: protag,
+        pose:
+          beat.archetype === 'working_daily'
+            ? protag === 'woman' && beat.background === 'riverbank'
+              ? 'kneel'
+              : 'idle'
+            : beat.background === 'ocean_boat'
+            ? 'idle'
+            : 'walk',
+        carryBasket: protag === 'woman' && beat.background === 'riverbank',
+        startTime: 0,
+        endTime: dur,
+        startX: beat.archetype === 'walking_journey' ? 0.84 : 0.54,
+        startY: gy,
+        endX: beat.archetype === 'walking_journey' ? 0.34 : 0.50,
+        endY: gy,
+        startScale: 0.92,
+        endScale: 0.92,
+        startRotation: 0,
+        endRotation: 0,
+        flipX: beat.archetype === 'walking_journey' && protag !== 'woman',
+        easing: 'easeOut',
+        opacity: 1,
+        zIndex: 6,
+      });
+      if (comp) {
+        actors.push({
+          id: `${idp}-c`,
+          name: ACTOR_VI_LABELS[comp] || 'Bạn đồng hành',
+          type: comp,
+          pose: comp === 'dog' ? 'animal_walk' : 'walk',
+          startTime: 0.15,
+          endTime: dur,
+          startX: 0.30,
+          startY: gy + 0.01,
+          endX: 0.44,
+          endY: gy + 0.01,
+          startScale: 0.9,
+          endScale: 0.9,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: false,
+          easing: 'easeInOut',
+          opacity: 1,
+          zIndex: 6,
+        });
+      }
+      if (beat.background === 'office_bank') {
+        actors.push({
+          id: `${idp}-staff`,
+          name: 'Nhân viên giao dịch',
+          type: 'woman',
+          pose: 'idle',
+          startTime: 0,
+          endTime: dur,
+          startX: 0.72,
+          startY: gy,
+          endX: 0.72,
+          endY: gy,
+          startScale: 0.9,
+          endScale: 0.9,
+          startRotation: 0,
+          endRotation: 0,
+          flipX: true,
+          easing: 'linear',
+          opacity: 1,
+          zIndex: 5,
+        });
+      }
       break;
     }
   }

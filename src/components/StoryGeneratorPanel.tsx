@@ -45,6 +45,7 @@ export const StoryGeneratorPanel: React.FC<Props> = ({
   const [includeHook, setIncludeHook] = useState(true);
   const [includeCensor, setIncludeCensor] = useState(true);
   const [includeSubtitles, setIncludeSubtitles] = useState(true);
+  const [fastPacing, setFastPacing] = useState(true);
   const [showAiKey, setShowAiKey] = useState(false);
   const [geminiApiKey, setGeminiApiKey] = useState(
     () => localStorage.getItem('sss_gemini_key') || ''
@@ -65,6 +66,7 @@ export const StoryGeneratorPanel: React.FC<Props> = ({
       includeHook,
       includeCensor,
       includeSubtitles,
+      fastPacing,
       geminiApiKey: geminiApiKey.trim() || undefined,
     };
   };
@@ -163,6 +165,14 @@ export const StoryGeneratorPanel: React.FC<Props> = ({
             onChange={(e) => setIncludeSubtitles(e.target.checked)}
           />
           Hiện phụ đề khớp từng câu kịch bản
+        </label>
+        <label className="checkbox-row">
+          <input
+            type="checkbox"
+            checked={fastPacing}
+            onChange={(e) => setFastPacing(e.target.checked)}
+          />
+          Cắt cảnh nhanh theo từng hành động (3–5s/cảnh, đỡ đơn điệu)
         </label>
 
         <button
