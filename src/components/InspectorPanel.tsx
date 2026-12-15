@@ -56,6 +56,17 @@ const POSES_BY_TYPE: Record<string, { value: ActorPose; label: string }[]> = {
     { value: 'walk', label: 'Patrol Walk' },
     { value: 'run', label: 'Chase Run' },
   ],
+  thief: [
+    { value: 'walk', label: 'Sneak / Stalk' },
+    { value: 'run', label: 'Run / Flee' },
+    { value: 'kneel', label: 'Arrested / Kneel' },
+    { value: 'idle', label: 'Shadowy Stand' },
+  ],
+  dog: [
+    { value: 'animal_walk', label: 'Walk / Run' },
+    { value: 'animal_attack', label: 'Bark / Alert' },
+    { value: 'idle', label: 'Sit / Stand' },
+  ],
   elephant: [
     { value: 'elephant_walk', label: 'Walk / Approach' },
     { value: 'elephant_rear', label: 'Rear Up / Attack' },

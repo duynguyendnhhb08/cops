@@ -1,14 +1,14 @@
 {
-  "version": "1.2.1",
+  "version": "1.3.0",
   "releaseDate": "2026-12-15",
   "repoUrl": "https://github.com/duynguyendnhhb08/cops",
   "gitUrl": "https://github.com/duynguyendnhhb08/cops.git",
   "zipUrl": "https://github.com/duynguyendnhhb08/cops/archive/refs/heads/main.zip",
   "releaseUrl": "https://github.com/duynguyendnhhb08/cops/releases/latest",
   "changelog": [
-    "Bổ sung file chạy độc lập StickmanStoryStudio.exe (1 file duy nhất, không cần cài Node.js)",
-    "Thêm bản Electron Desktop (.exe Portable & Setup) tự động phát hành trên GitHub Releases",
-    "Auto-Update 1 chạm trực tiếp trong ứng dụng từ GitHub (duynguyendnhhb08/cops)",
-    "Đạo diễn cảnh quay tự động theo từng câu với 8 góc quay ảo & 10 bối cảnh 2D"
+    "Quy trình 2 bước mới: Đọc hết toàn bộ kịch bản & lập bảng phân cảnh trước, duyệt xong mới tạo video",
+    "Video bám sát 100% kịch bản mọi thể loại (trộm cướp, cứu hộ cháy nhà, bí ẩn, đời thường, động vật) — chỉ giữ cố định style bóng đen 9:16",
+    "Không tự bịa thú dữ, không ép cảnh bắn súng/máu me hay bản đồ nếu kịch bản không có",
+    "Bổ sung nhân vật Kẻ trộm/Người lạ trùm đầu, Chú chó trung thành, Bong bóng hội thoại & Biểu tượng đoàn tụ"
   ]
 }

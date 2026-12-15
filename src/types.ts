@@ -48,6 +48,8 @@ export type ActorType =
   | 'man'
   | 'child'
   | 'police'
+  | 'thief'
+  | 'dog'
   | 'elephant'
   | 'tiger'
   | 'bear'
@@ -65,6 +67,8 @@ export type ActorType =
   | 'blood_pool'
   | 'question_mark'
   | 'warning_mark'
+  | 'speech_bubble'
+  | 'heart_icon'
   | 'shock_lines'
   | 'roar_waves'
   | 'ground_crack'
@@ -129,6 +133,9 @@ export type HeroSubject =
   | 'snake'
   | 'shark'
   | 'wolf'
+  | 'dog'
+  | 'thief'
+  | 'human'
   | 'mystery';
 
 export interface HookSceneConfig {

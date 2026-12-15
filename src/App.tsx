@@ -41,8 +41,9 @@ import {
   renderFrame,
 } from './engine/renderer';
 import {
-  generateProjectFromStory,
-  GenerationSummary,
+  analyzeFullScript,
+  buildProjectFromPlan,
+  ScriptPlan,
   StoryGeneratorOptions,
 } from './engine/storyGenerator';
 import {
@@ -68,6 +69,8 @@ const ACTOR_PALETTE: {
   { type: 'man', label: 'Man / Hunter', defaultPose: 'walk', emoji: '🚶' },
   { type: 'child', label: 'Child', defaultPose: 'walk', emoji: '🧒' },
   { type: 'police', label: 'Police / Ranger', defaultPose: 'flashlight', emoji: '👮' },
+  { type: 'thief', label: 'Intruder / Thief', defaultPose: 'walk', emoji: '🕵️' },
+  { type: 'dog', label: 'Faithful Dog', defaultPose: 'animal_walk', emoji: '🐕' },
   { type: 'elephant', label: 'Elephant', defaultPose: 'elephant_walk', emoji: '🐘' },
   { type: 'tiger', label: 'Tiger', defaultPose: 'animal_walk', emoji: '🐯' },
   { type: 'bear', label: 'Bear', defaultPose: 'animal_walk', emoji: '🐻' },
@@ -82,6 +85,8 @@ const ACTOR_PALETTE: {
   { type: 'blood_pool', label: 'Blood Pool', defaultPose: 'idle', emoji: '🩸' },
   { type: 'question_mark', label: 'Question (?)', defaultPose: 'idle', emoji: '❓' },
   { type: 'warning_mark', label: 'Alert (!)', defaultPose: 'idle', emoji: '❗' },
+  { type: 'speech_bubble', label: 'Dialogue (...)', defaultPose: 'idle', emoji: '💬' },
+  { type: 'heart_icon', label: 'Reunion Heart', defaultPose: 'idle', emoji: '❤️' },
   { type: 'shock_lines', label: 'Panic Marks', defaultPose: 'idle', emoji: '⚡' },
   { type: 'roar_waves', label: 'Roar Waves', defaultPose: 'idle', emoji: '📢' },
   { type: 'ground_crack', label: 'Ground Crack', defaultPose: 'idle', emoji: '💥' },
@@ -99,8 +104,8 @@ export default function App() {
   const [selectedActorId, setSelectedActorId] = useState<string | null>(null);
   const [dragTarget, setDragTarget] = useState<'start' | 'end'>('start');
   const [leftTab, setLeftTab] = useState<'auto' | 'scenes'>('auto');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [lastSummary, setLastSummary] = useState<GenerationSummary | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [scriptPlan, setScriptPlan] = useState<ScriptPlan | null>(null);
 
   // Modals
   const [jsonModalOpen, setJsonModalOpen] = useState(false);
@@ -560,31 +565,36 @@ export default function App() {
     }
   };
 
-  // Auto-Generate full 9:16 Video from user story text!
-  const handleGenerateFromStory = async (
+  // Phase 1: Read & analyze the ENTIRE script before building any video
+  const handleAnalyzeScript = async (opts: StoryGeneratorOptions) => {
+    setIsAnalyzing(true);
+    setIsPlaying(false);
+    try {
+      const plan = await analyzeFullScript(opts);
+      setScriptPlan(plan);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  // Phase 2: Build the 9:16 video strictly from the reviewed ScriptPlan
+  const handleBuildVideoFromPlan = async (
+    plan: ScriptPlan,
     opts: StoryGeneratorOptions,
     autoExport = false
   ) => {
-    setIsGenerating(true);
     setIsPlaying(false);
-    try {
-      const { project: generated, summary } = await generateProjectFromStory(opts);
-      // Preserve currently chosen export resolution
-      generated.width = project.width;
-      generated.height = project.height;
-      setProject(generated);
-      setLastSummary(summary);
-      setCurrentTime(0);
-      setSelectedActorId(null);
+    const generated = buildProjectFromPlan(plan, opts);
+    generated.width = project.width;
+    generated.height = project.height;
+    setProject(generated);
+    setCurrentTime(0);
+    setSelectedActorId(null);
 
-      if (autoExport) {
-        await handleStartExport(generated);
-      } else {
-        // Start playing immediately so the user sees their generated clip right away!
-        setTimeout(() => setIsPlaying(true), 120);
-      }
-    } finally {
-      setIsGenerating(false);
+    if (autoExport) {
+      await handleStartExport(generated);
+    } else {
+      setTimeout(() => setIsPlaying(true), 120);
     }
   };
 
@@ -735,10 +745,14 @@ export default function App() {
 
           {leftTab === 'auto' ? (
             <StoryGeneratorPanel
-              isGenerating={isGenerating}
-              lastSummary={lastSummary}
+              isAnalyzing={isAnalyzing}
+              scriptPlan={scriptPlan}
               watermarkText={project.watermark.text}
-              onGenerate={handleGenerateFromStory}
+              onAnalyzeScript={handleAnalyzeScript}
+              onUpdatePlan={(updater) =>
+                setScriptPlan((prev) => (prev ? updater(prev) : prev))
+              }
+              onBuildVideoFromPlan={handleBuildVideoFromPlan}
             />
           ) : (
             <div className="panel-body">

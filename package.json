@@ -1,6 +1,6 @@
 {
   "name": "stickman-story-studio",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Stickman Story Studio — Auto 9:16 Silhouette Documentary Video Creator with GitHub Auto-Update",
   "main": "launcher/server.mjs",
   "type": "module",

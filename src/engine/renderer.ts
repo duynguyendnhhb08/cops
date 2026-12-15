@@ -220,8 +220,12 @@ function drawDemoFootage(
     subject === 'crocodile' ||
     subject === 'snake' ||
     subject === 'shark' ||
-    subject === 'wolf'
+    subject === 'wolf' ||
+    subject === 'dog' ||
+    subject === 'thief'
       ? subject
+      : subject === 'human' || subject === 'mystery'
+      ? 'man'
       : 'elephant';
   ctx.save();
   ctx.globalAlpha = 0.72;
@@ -415,7 +419,9 @@ function drawDemoTitleHeroArtwork(
       subject === 'crocodile' ||
       subject === 'snake' ||
       subject === 'shark' ||
-      subject === 'wolf'
+      subject === 'wolf' ||
+      subject === 'dog' ||
+      subject === 'thief'
         ? subject
         : 'man';
     drawActor(
@@ -424,7 +430,12 @@ function drawDemoTitleHeroArtwork(
         id: 'title-hero',
         name: 'Hero',
         type: actorType,
-        pose: actorType === 'man' ? 'idle' : 'animal_attack',
+        pose:
+          actorType === 'man' || actorType === 'thief'
+            ? 'walk'
+            : actorType === 'dog'
+            ? 'animal_walk'
+            : 'animal_attack',
         startTime: 0,
         endTime: 10,
         startX: 0,

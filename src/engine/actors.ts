@@ -42,6 +42,12 @@ export function drawActor(
     case 'police':
       drawPolice(ctx, actor.pose, actorTime);
       break;
+    case 'thief':
+      drawThief(ctx, actor.pose, actorTime);
+      break;
+    case 'dog':
+      drawDog(ctx, actor.pose, actorTime);
+      break;
     case 'elephant':
       drawElephant(ctx, actor.pose, actorTime, actor.collarColor);
       break;
@@ -89,6 +95,12 @@ export function drawActor(
       break;
     case 'warning_mark':
       drawWarningMark(ctx, actorTime);
+      break;
+    case 'speech_bubble':
+      drawSpeechBubble(ctx, actorTime);
+      break;
+    case 'heart_icon':
+      drawHeartIcon(ctx, actorTime);
       break;
     case 'shock_lines':
       drawShockLines(ctx, actorTime);
@@ -942,6 +954,116 @@ function drawCar(ctx: CanvasRenderingContext2D, t: number) {
   ctx.beginPath();
   ctx.arc(-72, 10, 10, 0, Math.PI * 2);
   ctx.arc(72, 10, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawThief(ctx: CanvasRenderingContext2D, pose: ActorPose, t: number) {
+  // Hooded shadowy stranger / intruder silhouette
+  ctx.save();
+  drawMan(ctx, pose === 'idle' ? 'walk' : pose, pose === 'idle' ? 0 : t);
+  // Pointed dark hood & slight mask shadow over head
+  ctx.fillStyle = '#050505';
+  ctx.beginPath();
+  ctx.arc(0, -150, 23, Math.PI * 0.9, Math.PI * 2.15);
+  ctx.lineTo(-24, -124);
+  ctx.lineTo(24, -124);
+  ctx.closePath();
+  ctx.fill();
+  // Subtle pale menacing eyes
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(4, -152, 7, 3);
+  ctx.restore();
+}
+
+function drawDog(ctx: CanvasRenderingContext2D, pose: ActorPose, t: number) {
+  ctx.save();
+  ctx.fillStyle = '#080808';
+  ctx.strokeStyle = '#080808';
+  const isRun = pose === 'run' || pose === 'animal_walk' || pose === 'walk';
+  const isBark = pose === 'animal_attack';
+  const stride = isRun ? Math.sin(t * 11) : 0;
+  const wag = Math.sin(t * 14) * 12;
+
+  ctx.translate(0, -52);
+  // Wagging upturned dog tail
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-46, -6);
+  ctx.quadraticCurveTo(-68, -26 + wag * 0.5, -58 + wag * 0.5, -42);
+  ctx.stroke();
+  // Dog torso
+  ctx.beginPath();
+  ctx.ellipse(0, -4, 48, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Legs
+  limb(ctx, -32, 8, -38 - stride * 18, 48, 10);
+  limb(ctx, -18, 10, -14 + stride * 18, 48, 10);
+  limb(ctx, 22, 8, 28 - stride * 18, 48, 10);
+  limb(ctx, 36, 8, 42 + stride * 18, 48, 10);
+  // Friendly dog head + floppy ear + snout
+  ctx.beginPath();
+  ctx.arc(50, -22, 17, 0, Math.PI * 2);
+  ctx.fill();
+  // Floppy ear
+  ctx.beginPath();
+  ctx.ellipse(40, -18, 7, 14, 0.25, 0, Math.PI * 2);
+  ctx.fill();
+  // Snout (opens slightly when barking)
+  ctx.beginPath();
+  ctx.ellipse(68, -19, 13, isBark ? 9 : 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Red pet collar
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(36, -12);
+  ctx.lineTo(44, 6);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawSpeechBubble(ctx: CanvasRenderingContext2D, t: number) {
+  const bob = Math.sin(t * 4) * 4;
+  ctx.save();
+  ctx.translate(0, bob);
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.roundRect(-48, -34, 96, 56, 18);
+  ctx.fill();
+  ctx.stroke();
+  // Tail triangle
+  ctx.beginPath();
+  ctx.moveTo(-12, 22);
+  ctx.lineTo(-24, 40);
+  ctx.lineTo(4, 22);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Animated typing dots inside speech bubble
+  ctx.fillStyle = '#0f172a';
+  for (let i = 0; i < 3; i++) {
+    const dy = Math.sin(t * 8 - i * 1.1) * 4;
+    ctx.beginPath();
+    ctx.arc(-22 + i * 22, -6 + dy, 6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawHeartIcon(ctx: CanvasRenderingContext2D, t: number) {
+  const pulse = 1 + Math.sin(t * 6) * 0.1;
+  ctx.save();
+  ctx.scale(pulse, pulse);
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.moveTo(0, 26);
+  ctx.bezierCurveTo(-48, -6, -42, -48, 0, -20);
+  ctx.bezierCurveTo(42, -48, 48, -6, 0, 26);
+  ctx.closePath();
   ctx.fill();
   ctx.restore();
 }
